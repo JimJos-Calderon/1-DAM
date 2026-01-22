@@ -1,0 +1,24 @@
+body{
+    background-color:hsl(322, 62%, 60%) ;
+    color: #331aa2;
+    width: 30%;
+    margin: auto;
+    text-align: center;
+    
+    }
+    
+    table {
+    border: 5px solid rgb(88, 111, 180);
+    width: 60%;
+    text-align: center;
+    margin: auto;
+    border-collapse: collapse;
+    }
+    h1{
+    text-align: center;
+    color: darkseagreen;
+    }
+    td{
+    border: 3px   solid  rgb(88, 111, 180);
+    text-align:center
+    }

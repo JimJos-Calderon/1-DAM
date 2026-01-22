@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<matricula>
+    <personal>
+        <dni></dni>
+        <nombre></nombre>
+        <titulacion></titulacion>
+        <curso_academico></curso_academico>
+        <domicilios>
+            <domicilio tipo="familiar">
+                <nombre> </nombre>
+            </domicilio>
+            <domicilio tipo="habitual">
+                <nombre> </nombre>
+            </domicilio>
+        </domicilios>
+    </personal>
+    <pago>
+        <tipo_matricula></tipo_matricula>
+    </pago>
+</matricula>

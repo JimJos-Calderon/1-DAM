@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="formularios.css">
+</head>
+
+<body>
+    <div>
+        <h2>Ejercicio de ejemplos de CAMPOS de formulario</h2>
+        <!-- aqui nuestro formulario simple -->
+        <!-- atencion si añadimos ficehros es probable que necesitemos
+        añadir algun atributo mas al formulario para que funcione -->
+        <form action="http://www.librosweb.es/maneja_formulario.php" method="post">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" value="">
+            <label>Contraseña:</label>
+            <input type="password" name="contraseña" value="">
+            <label>Puestos de trabajo buscados</label>
+            <input name="puesto_directivo" type="checkbox" value="direccion" /> <span>Dirección</span>
+            <input name="puesto_tecnico" type="checkbox" value="tecnico" /> <span>Técnico</span>
+            <input name="puesto_empleado" type="checkbox" value="empleado" /> <span>Empleado</span>
+
+            <label>Sexo</label>
+            <input type="radio" name="sexo" value="hombre" checked="checked" /> <span>Hombre</span>
+            <input type="radio" name="sexo" value="mujer" /> <span>Mujer</span>
+            <input type="submit" name="buscar" value="Buscar" />
+            <span>&nbsp; &nbsp; &nbsp; &nbsp;</span>
+            <input type="reset" name="limpiar" value="Borrar datos del formulario">
+            <label>Fichero Adjunto</label>
+            <input type="file" name="Fichero" id="">
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

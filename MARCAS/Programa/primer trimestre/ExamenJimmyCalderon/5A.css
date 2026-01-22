@@ -1,0 +1,28 @@
+body{
+    margin: auto;
+    background-color: pink;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: medium;
+    text-align: justify;
+}
+h1{
+    background-color: orange;
+    margin: auto;
+
+}
+aside{
+    float: inline-end;
+  
+    margin: auto;
+
+}
+p{
+    padding-left: 10%;
+    background-color: aliceblue;
+}
+img{
+    vertical-align: auto;
+}
+footer{
+    background-color: orange;
+}

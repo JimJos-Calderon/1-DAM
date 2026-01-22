@@ -1,0 +1,17 @@
+package tres;
+
+public class ejemplo5 {
+    public static void main(String[] args) throws InterruptedException {
+        int numero=1;
+        do {
+            System.out.println("el numero vale: "+numero);
+            numero++;
+            Thread.sleep(1000);
+        }
+        while (numero<=10); //bucle que cuenta hasta 10
+          
+            
+        System.out.println("Fin");
+    }
+
+}

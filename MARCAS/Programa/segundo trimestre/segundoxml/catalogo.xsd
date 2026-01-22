@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- defino el elemento raiz  -->
+    <xs:element name="CATALOG">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="CD" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <!-- Defino el elemento cd -->
+    <xs:element name="CD">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="TITLE" />
+                <xs:element ref="ARTIST" />
+                <xs:element ref="COUNTRY" />
+                <xs:element ref="COMPANY" />
+                <xs:element ref="PRICE" />
+                <xs:element ref="YEAR" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- Defino los elementos simples-->
+    <!-- ELEMENTO FINAL TITULO -->
+    <xs:element name="TITLE">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:maxLength value="50" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+    <!-- ELEMENTO FINAL ARTISTA -->
+    <xs:element name="ARTIST" type="xs:string" />
+    <!-- ELEMENTO FINAL PAIS -->
+    <xs:element name="COUNTRY">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="UK" />
+                <xs:enumeration value="USA" />
+                <xs:enumeration value="EU" />
+                <xs:enumeration value="Norway" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ELEMENTO FINAL COMPANIA -->
+    <xs:element name="COMPANY" type="xs:string" />
+    <!-- ELEMENTO FINAL PRECIO -->
+    <xs:element name="PRICE">
+        <xs:simpleType>
+            <xs:restriction base="xs:decimal">
+                <xs:fractionDigits value="2" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ELEMENTO FINAL AÑO -->
+    <xs:element name="YEAR">
+        <xs:simpleType>
+            <xs:restriction base="xs:integer">
+                <xs:minInclusive value="1965" />
+                <xs:maxInclusive value="2000" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+
+</xs:schema>

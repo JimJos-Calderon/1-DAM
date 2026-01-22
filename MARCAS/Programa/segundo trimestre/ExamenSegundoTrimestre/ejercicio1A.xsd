@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Defino el elemento raiz -->
+    <xs:element name="biblioteca">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="novela" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento Complex novela -->
+    <xs:element name="novela">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="titulo" />
+                <xs:element ref="autor" />
+                <xs:element ref="anio_publicacion" />
+                <xs:element ref="genero" />
+                <xs:element ref="idioma" />
+                <xs:element ref="isbn" />
+            </xs:sequence>
+            <xs:attribute ref="id" use="required" />
+            <xs:attribute ref="edicion" use="required"/>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino los elementos simples -->
+    <xs:element name="titulo" type="xs:string" />
+    <xs:element name="autor" type="xs:string" />
+    <xs:element name="anio_publicacion" type="xs:int" />
+    <xs:element name="genero" type="xs:string" />
+    <xs:element name="idioma" type="xs:string" />
+    <xs:element name="isbn" type="xs:string" />
+
+
+    <!-- defino los atributos -->
+    <xs:attribute name="id" type="xs:integer" />
+    <xs:attribute name="edicion" />
+
+</xs:schema>

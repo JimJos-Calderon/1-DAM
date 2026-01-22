@@ -1,0 +1,23 @@
+INICIO
+Definir n como entero
+Definir par como entero y asignar valor 0
+Definir impar como entero y asignar valor 0
+Crear un objeto Scanner para leer datos del usuario
+
+    Dentro del main
+    bucle do
+        Mostrar "Introduce un número positivo (el 0 finaliza el bucle):"
+        
+        if (n % 2 == 0) 
+            Mostrar "Es par"
+            Incrementar par en 1
+        else
+            Mostrar "Es impar"
+            Incrementar impar en 1
+        fin de if
+    while n != 0
+
+    Mostrar "Fin"
+    Mostrar "Los pares que has introducido son: " + par
+    Mostrar "Los impares que has introducido son: " + impar
+FIN

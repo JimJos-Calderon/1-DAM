@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="catalogo.xsd">
+    <libro id="L001">
+        <titulo>El principito</titulo>
+        <autor>Antoine de Saint-Exupéry</autor>
+    </libro>
+    <libro id="L002">
+        <titulo></titulo>
+        <autor></autor>
+    </libro>
+
+    <prestamo libro="L001">
+        <fecha>2025-11-22 </fecha>
+    </prestamo>
+    <prestamo libro="L002">
+        <fecha> 2025-11-23</fecha>
+    </prestamo>
+
+
+</catalogo>

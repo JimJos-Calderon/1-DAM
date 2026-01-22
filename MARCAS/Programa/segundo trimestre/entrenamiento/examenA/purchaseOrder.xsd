@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- defino el elemento raiz-->
+    <xs:element name="PurchaseOrders">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="PurchaseOrder" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- defino el elemento Purcahse order-->
+    <xs:element name="PurchaseOrder">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="Address" maxOccurs="unbounded" />
+                <xs:element ref="DeliveryNotes" minOccurs="0"></xs:element>
+                <xs:element ref="Items" minOccurs="0"></xs:element>
+            </xs:sequence>
+            <xs:attribute ref="PurchaseOrderNumber" use="required" />
+            <xs:attribute ref="OrderDate" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- defino el elemetno Items-->
+    <xs:element name="Items" >
+    <xs:complexType>
+    <xs:sequence>
+    <xs:element ref="Item" maxOccurs="unbounded"></xs:element>
+    </xs:sequence>
+    </xs:complexType>
+    </xs:element>
+
+<!-- item-->
+<xs:element name="Item">
+<xs:complexType>
+<xs:sequence>
+    <xs:element ref="ProductName"></xs:element>
+    <xs:element ref="Quantity"></xs:element>
+    <xs:element ref="USPrice"></xs:element>
+    <xs:element ref="Comment" minOccurs="0" ></xs:element>
+    <xs:element ref="ShipDate" minOccurs="0"></xs:element>
+</xs:sequence>
+<xs:attribute ref="PartNumber" use="required"></xs:attribute>
+</xs:complexType>
+</xs:element>
+    <!-- defino elementos de items-->
+    <!-- productname-->
+    <xs:element name="ProductName">
+    <xs:simpleType>
+    <xs:restriction base="xs:string"></xs:restriction>
+    </xs:simpleType>
+    </xs:element>
+
+    <!-- Quantity-->
+    <xs:element name="Quantity">
+    <xs:simpleType>
+    <xs:restriction base="xs:int"></xs:restriction>
+    </xs:simpleType>
+    </xs:element>
+
+    <!--USPrice -->
+    <xs:element name="USPrice">
+    <xs:simpleType>
+    <xs:restriction base="xs:decimal"></xs:restriction>
+    </xs:simpleType>
+    </xs:element>
+
+    <!-- Comment-->
+    <xs:element name="Comment">
+    <xs:simpleType>
+    <xs:restriction base="xs:string"></xs:restriction>
+    </xs:simpleType>
+    </xs:element>
+
+    <!-- ShipDate-->
+    <xs:element name="ShipDate">
+    <xs:simpleType>
+    <xs:restriction base="xs:date"></xs:restriction>
+    </xs:simpleType>
+    </xs:element>
+
+    <!-- atr item-->
+    <xs:attribute name="PartNumber">
+    <xs:simpleType>
+    <xs:restriction base="xs:string"></xs:restriction>
+    </xs:simpleType>
+    </xs:attribute>
+
+<!-- fin items-->
+
+    <!-- defino el elemetno deliverance-->
+    <xs:element name="DeliveryNotes">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- defino los elementos simples de PurchaseOrder-->
+
+    <!-- address-->
+    <xs:element name="Address">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="Name" />
+                <xs:element ref="Street" />
+                <xs:element ref="City" />
+                <xs:element ref="State" />
+                <xs:element ref="Zip" />
+                <xs:element ref="Country" />
+            </xs:sequence>
+            <xs:attribute ref="Type" use="required"></xs:attribute>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- elementos address-->
+    <!-- name-->
+    <xs:element name="Name">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- street-->
+    <xs:element name="Street">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- city-->
+    <xs:element name="City">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!--state-->
+    <xs:element name="State">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="CA" />
+                <xs:enumeration value="PA" />
+                <xs:enumeration value="NY" />
+                <xs:enumeration value="WA" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- zip-->
+    <xs:element name="Zip">
+        <xs:simpleType>
+            <xs:restriction base="xs:int"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- counttry-->
+    <xs:element name="Country">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+
+    <!-- atributo Purchase PurchaseOrderNumber-->
+    <xs:attribute name="PurchaseOrderNumber">
+        <xs:simpleType>
+            <xs:restriction base="xs:int">
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+    <!-- atributo Purchase OrderDate-->
+    <xs:attribute name="OrderDate">
+        <xs:simpleType>
+            <xs:restriction base="xs:date">
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+
+
+    <!-- atributo addres type-->
+    <xs:attribute name="Type">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="Shipping"></xs:enumeration>
+                <xs:enumeration value="Billing"></xs:enumeration>
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+
+</xs:schema>

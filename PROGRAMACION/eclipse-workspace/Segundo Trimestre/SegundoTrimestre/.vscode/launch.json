@@ -1,0 +1,217 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "TroceandoCadenas",
+            "request": "launch",
+            "mainClass": "objetos.TroceandoCadenas",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "ArrayCaracteresOrdena",
+            "request": "launch",
+            "mainClass": "objetos.ArrayCaracteresOrdena",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "envoltorio",
+            "request": "launch",
+            "mainClass": "objetos.envoltorio",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "pruebaxd",
+            "request": "launch",
+            "mainClass": "pruebaxd",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "pruebaxdd",
+            "request": "launch",
+            "mainClass": "objetos.pruebaxdd",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "pruebaxd",
+            "request": "launch",
+            "mainClass": "objetos.pruebaxd",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "InsertionSort",
+            "request": "launch",
+            "mainClass": "objetos.InsertionSort",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Resuelto6",
+            "request": "launch",
+            "mainClass": "objetos.Resuelto6",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "resuelto5",
+            "request": "launch",
+            "mainClass": "objetos.resuelto5",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Ejercicio32Metodos",
+            "request": "launch",
+            "mainClass": "objetos.Ejercicio32Metodos",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "ejercicio32",
+            "request": "launch",
+            "mainClass": "objetos.ejercicio32",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "ejemplo4",
+            "request": "launch",
+            "mainClass": "cadenas.ejemplo4",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "ejemplo3",
+            "request": "launch",
+            "mainClass": "cadenas.ejemplo3",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "ejemplo2",
+            "request": "launch",
+            "mainClass": "cadenas.ejemplo2",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "ejemplo1",
+            "request": "launch",
+            "mainClass": "cadenas.ejemplo1",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Resuelto10",
+            "request": "launch",
+            "mainClass": "Resuelto10",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Resuelto9",
+            "request": "launch",
+            "mainClass": "Resuelto9",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Resuelto8",
+            "request": "launch",
+            "mainClass": "Resuelto8",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "BuscarElemento",
+            "request": "launch",
+            "mainClass": "BuscarElemento",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Duplicados",
+            "request": "launch",
+            "mainClass": "Duplicados",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "OrdenarArray",
+            "request": "launch",
+            "mainClass": "OrdenarArray",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Resuelto1",
+            "request": "launch",
+            "mainClass": "Resuelto1",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Resuelto2",
+            "request": "launch",
+            "mainClass": "Resuelto2",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Resuelto3",
+            "request": "launch",
+            "mainClass": "Resuelto3",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "Resuelto7",
+            "request": "launch",
+            "mainClass": "Resuelto7",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "TestLongitud",
+            "request": "launch",
+            "mainClass": "TestLongitud",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "burbuja",
+            "request": "launch",
+            "mainClass": "burbuja",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "correccionEjercicio4A",
+            "request": "launch",
+            "mainClass": "correccionEjercicio4A",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        },
+        {
+            "type": "java",
+            "name": "ejemplo2",
+            "request": "launch",
+            "mainClass": "ejemplo2",
+            "projectName": "SegundoTrimestre_51fe3cf0"
+        }
+    ]
+}

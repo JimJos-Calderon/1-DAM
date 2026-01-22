@@ -1,0 +1,32 @@
+div {
+    width: 80%;
+ 
+     background-color: rgba(93, 255, 166, 0.562);
+     margin: auto;
+     text-align: center;
+     padding: 40px;
+     font-family: Arial, Helvetica, sans-serif;
+ }
+ 
+ h1 {
+     text-align: center;
+     margin-bottom: 7%;
+ }
+ 
+ table {
+     background-color: rgba(3, 255, 247, 0.522);
+     border: 1px solid rgba(0, 0, 0, 0.827);
+     border-collapse: collapse;
+     margin: auto;
+     width: 70%;
+ }
+ 
+ td {
+     
+     border: 1.5px solid rgb(154, 126, 3);
+     padding: 10px;
+     text-align: center;
+ }
+ 
+ 
+ 

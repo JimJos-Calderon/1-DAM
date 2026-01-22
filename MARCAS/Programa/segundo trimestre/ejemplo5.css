@@ -1,0 +1,38 @@
+div{
+    width: 60%;
+    /* text-align: center; */
+    background-color: rgba(69, 89, 187, 0.235);
+    margin: auto;
+
+}
+div#democrats{
+    background-color: blue;
+    color: aliceblue;
+}
+div#republicans{
+    background-color: red;
+}
+h2{
+    color: rgb(23, 159, 120);
+    font-family: arial,verdana, sans-serif;
+    font-style: italic;
+    /* font-variant: small-caps; */
+    font-weight: bold;
+}
+p {
+    /* background-color: rgba(69, 89, 187, 0.235); */
+    color: navy;
+    font-size: 1.2em;
+
+}
+
+/* span es para uso de elementos INLINE */
+span.ventaja1{
+    color:red;
+}
+span.ventaja2{
+    background-color: orange;
+}
+span.ventaja3{
+    background-color: violet;
+}

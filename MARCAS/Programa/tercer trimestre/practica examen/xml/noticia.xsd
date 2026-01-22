@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <!-- Elemento principal noticia usando tipoNoticia -->
+  <xs:element name="noticia" type="tipoNoticia"/>
+
+ <!-- Definición del tipo complejo -->
+ <xs:complexType name="tipoNoticia">
+    <xs:sequence>
+        <xs:element name="titulo" type="xs:string"/>
+        <xs:choice minOccurs="0" maxOccurs="unbounded"><!-- aparece o uno "parrafo" o "grafico"-->
+            <xs:element name="parrafo" type="xs:string"/>
+            <xs:element name="grafico" type="xs:string"/>
+        </xs:choice>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>

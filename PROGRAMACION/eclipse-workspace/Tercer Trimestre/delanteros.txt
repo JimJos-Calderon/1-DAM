@@ -1,0 +1,3 @@
+Jugador [nombre=Messi, demarcacion=goat, partidosJugados=100, golesMarcados=1000, tarjetasAmarillas=0, tarjetasRojas=0] Delantero [golesMetidos=1000, penaltisFallados=9]
+Jugador [nombre=Cristiano, demarcacion=Segundo, partidosJugados=100, golesMarcados=999, tarjetasAmarillas=0, tarjetasRojas=0] Delantero [golesMetidos=999, penaltisFallados=10]
+Jugador [nombre=Maradona, demarcacion=Tercero, partidosJugados=100, golesMarcados=998, tarjetasAmarillas=0, tarjetasRojas=0] Delantero [golesMetidos=998, penaltisFallados=11]

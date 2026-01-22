@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<receta xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="ejemplo2.xsd">
+    <titulo>Pollo al Ajillo </titulo>
+    <ingrediente>1 Pollo troceado</ingrediente>
+    <ingrediente>4 Dientes de ajo</ingrediente>
+    <ingrediente>1 Vaso de vino blanco</ingrediente>
+    <ingrediente>Sal al gusto</ingrediente>
+    <ingrediente>Pimienta al gusto</ingrediente>
+    <procedimiento>Sellamos el pollo </procedimiento>
+    <procedimiento>Sofreimos el ajo</procedimiento>
+    <procedimiento>Condimentamos con sal y pimienta</procedimiento>
+    <procedimiento>Añadimos el pollo </procedimiento>
+</receta>

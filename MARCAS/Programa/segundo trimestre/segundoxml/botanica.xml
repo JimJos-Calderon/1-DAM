@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BOTANICA xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="botanica.xsd">
+    <PLANTA>
+        <COMUN>Bloodroot</COMUN>
+        <CIENTIFICO>Sanguinaria canadensis</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$2.44</PRECIO>
+        <DISPONIBILIDAD>031599</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Columbine</COMUN>
+        <CIENTIFICO>Aquilegia canadensis</CIENTIFICO>
+        <ZONA>3</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$9.37</PRECIO>
+        <DISPONIBILIDAD>030699</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Marsh Marigold</COMUN>
+        <CIENTIFICO>Caltha palustris</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Mostly Sunny</LUZ>
+        <PRECIO>$6.81</PRECIO>
+        <DISPONIBILIDAD>051799</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Cowslip</COMUN>
+        <CIENTIFICO>Caltha palustris</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$9.90</PRECIO>
+        <DISPONIBILIDAD>030699</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Dutchman's-Breeches</COMUN>
+        <CIENTIFICO>Dicentra cucullaria</CIENTIFICO>
+        <ZONA>3</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$6.44</PRECIO>
+        <DISPONIBILIDAD>012099</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Ginger, Wild</COMUN>
+        <CIENTIFICO>Asarum canadense</CIENTIFICO>
+        <ZONA>3</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$9.03</PRECIO>
+        <DISPONIBILIDAD>041899</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Hepatica</COMUN>
+        <CIENTIFICO>Hepatica americana</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$4.45</PRECIO>
+        <DISPONIBILIDAD>012699</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Liverleaf</COMUN>
+        <CIENTIFICO>Hepatica americana</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$3.99</PRECIO>
+        <DISPONIBILIDAD>010299</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Jack-In-The-Pulpit</COMUN>
+        <CIENTIFICO>Arisaema triphyllum</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$3.23</PRECIO>
+        <DISPONIBILIDAD>020199</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Mayapple</COMUN>
+        <CIENTIFICO>Podophyllum peltatum</CIENTIFICO>
+        <ZONA>3</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$2.98</PRECIO>
+        <DISPONIBILIDAD>060599</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Phlox, Woodland</COMUN>
+        <CIENTIFICO>Phlox divaricata</CIENTIFICO>
+        <ZONA>3</ZONA>
+        <LUZ>Sun or Shade</LUZ>
+        <PRECIO>$2.80</PRECIO>
+        <DISPONIBILIDAD>012299</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Phlox, Blue</COMUN>
+        <CIENTIFICO>Phlox divaricata</CIENTIFICO>
+        <ZONA>3</ZONA>
+        <LUZ>Sun or Shade</LUZ>
+        <PRECIO>$5.59</PRECIO>
+        <DISPONIBILIDAD>021699</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Spring-Beauty</COMUN>
+        <CIENTIFICO>Claytonia Virginica</CIENTIFICO>
+        <ZONA>7</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$6.59</PRECIO>
+        <DISPONIBILIDAD>020199</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Trillium</COMUN>
+        <CIENTIFICO>Trillium grandiflorum</CIENTIFICO>
+        <ZONA>5</ZONA>
+        <LUZ>Sun or Shade</LUZ>
+        <PRECIO>$3.90</PRECIO>
+        <DISPONIBILIDAD>042999</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Wake Robin</COMUN>
+        <CIENTIFICO>Trillium grandiflorum</CIENTIFICO>
+        <ZONA>5</ZONA>
+        <LUZ>Sun or Shade</LUZ>
+        <PRECIO>$3.20</PRECIO>
+        <DISPONIBILIDAD>022199</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Violet, Dog-Tooth</COMUN>
+        <CIENTIFICO>Erythronium americanum</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$9.04</PRECIO>
+        <DISPONIBILIDAD>020199</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Trout Lily</COMUN>
+        <CIENTIFICO>Erythronium americanum</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$6.94</PRECIO>
+        <DISPONIBILIDAD>032499</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Adder's-Tongue</COMUN>
+        <CIENTIFICO>Erythronium americanum</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$9.58</PRECIO>
+        <DISPONIBILIDAD>041399</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Anemone</COMUN>
+        <CIENTIFICO>Anemone blanda</CIENTIFICO>
+        <ZONA>6</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$8.86</PRECIO>
+        <DISPONIBILIDAD>122698</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Grecian Windflower</COMUN>
+        <CIENTIFICO>Anemone blanda</CIENTIFICO>
+        <ZONA>6</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$9.16</PRECIO>
+        <DISPONIBILIDAD>071099</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Bee Balm</COMUN>
+        <CIENTIFICO>Monarda didyma</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$4.59</PRECIO>
+        <DISPONIBILIDAD>050399</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Bergamot</COMUN>
+        <CIENTIFICO>Monarda didyma</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$7.16</PRECIO>
+        <DISPONIBILIDAD>042799</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Black-Eyed Susan</COMUN>
+        <CIENTIFICO>Rudbeckia hirta</CIENTIFICO>
+        <ZONA>Annual</ZONA>
+        <LUZ>Sunny</LUZ>
+        <PRECIO>$9.80</PRECIO>
+        <DISPONIBILIDAD>061899</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Buttercup</COMUN>
+        <CIENTIFICO>Ranunculus</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$2.57</PRECIO>
+        <DISPONIBILIDAD>061099</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Crowfoot</COMUN>
+        <CIENTIFICO>Ranunculus</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$9.34</PRECIO>
+        <DISPONIBILIDAD>040399</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Butterfly Weed</COMUN>
+        <CIENTIFICO>Asclepias tuberosa</CIENTIFICO>
+        <ZONA>Annual</ZONA>
+        <LUZ>Sunny</LUZ>
+        <PRECIO>$2.78</PRECIO>
+        <DISPONIBILIDAD>063099</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Cinquefoil</COMUN>
+        <CIENTIFICO>Potentilla</CIENTIFICO>
+        <ZONA>Annual</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$7.06</PRECIO>
+        <DISPONIBILIDAD>052599</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Primrose</COMUN>
+        <CIENTIFICO>Oenothera</CIENTIFICO>
+        <ZONA>3 - 5</ZONA>
+        <LUZ>Sunny</LUZ>
+        <PRECIO>$6.56</PRECIO>
+        <DISPONIBILIDAD>013099</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Gentian</COMUN>
+        <CIENTIFICO>Gentiana</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Sun or Shade</LUZ>
+        <PRECIO>$7.81</PRECIO>
+        <DISPONIBILIDAD>051899</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Blue Gentian</COMUN>
+        <CIENTIFICO>Gentiana</CIENTIFICO>
+        <ZONA>4</ZONA>
+        <LUZ>Sun or Shade</LUZ>
+        <PRECIO>$8.56</PRECIO>
+        <DISPONIBILIDAD>050299</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Jacob's Ladder</COMUN>
+        <CIENTIFICO>Polemonium caeruleum</CIENTIFICO>
+        <ZONA>Annual</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$9.26</PRECIO>
+        <DISPONIBILIDAD>022199</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Greek Valerian</COMUN>
+        <CIENTIFICO>Polemonium caeruleum</CIENTIFICO>
+        <ZONA>Annual</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$4.36</PRECIO>
+        <DISPONIBILIDAD>071499</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>California Poppy</COMUN>
+        <CIENTIFICO>Eschscholzia californica</CIENTIFICO>
+        <ZONA>Annual</ZONA>
+        <LUZ>Sun</LUZ>
+        <PRECIO>$7.89</PRECIO>
+        <DISPONIBILIDAD>032799</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Shooting Star</COMUN>
+        <CIENTIFICO>Dodecatheon</CIENTIFICO>
+        <ZONA>Annual</ZONA>
+        <LUZ>Mostly Shady</LUZ>
+        <PRECIO>$8.60</PRECIO>
+        <DISPONIBILIDAD>051399</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Snakeroot</COMUN>
+        <CIENTIFICO>Cimicifuga</CIENTIFICO>
+        <ZONA>Annual</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$5.63</PRECIO>
+        <DISPONIBILIDAD>071199</DISPONIBILIDAD>
+    </PLANTA>
+    <PLANTA>
+        <COMUN>Cardinal Flower</COMUN>
+        <CIENTIFICO>Lobelia cardinalis</CIENTIFICO>
+        <ZONA>2</ZONA>
+        <LUZ>Shade</LUZ>
+        <PRECIO>$3.02</PRECIO>
+        <DISPONIBILIDAD>022299</DISPONIBILIDAD>
+    </PLANTA>
+</BOTANICA>

@@ -1,0 +1,41 @@
+package ejercicio3;
+
+public class DNI {
+
+    char calcularLetra(int numeros) {
+        int resto = numeros % 23;
+        char[] letras = {'T','R','W','A','G','M','Y','F'
+                    ,'P','D','X','B','N','J','Z','S','Q'
+                    ,'V','H','L','C','K','E'};
+        return letras[resto];
+    }
+       
+    boolean validar(String dni) {
+       
+        // Validar que el dni tenga 9 caracteres
+        if( dni.length() != 9)
+            return false;
+       
+        // Validar que el ultimo caracter sea una letra del alfabeto
+        char ultimaLetra = dni.charAt(8);
+       
+        if( ! Character.isAlphabetic(ultimaLetra) )
+            return false;
+       
+        //TODO Validar que la letra sea la correcta
+        //Obtiene del dni solo los numeros en formato texto(STRING)
+        String numerosTex= dni.substring(0,8);
+        //convierte el string anterior a numero (int)
+        int numeros=Integer.parseInt(numerosTex);
+        char letraCalculada= calcularLetra(numeros);        
+        return letraCalculada==ultimaLetra;
+    }
+   
+    public static void main(String[] args) {
+        // TODO Auto-generated method stub
+ 
+    }
+ 
+ }
+ 
+ 

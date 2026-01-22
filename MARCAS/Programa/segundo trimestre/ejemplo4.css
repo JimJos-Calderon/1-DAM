@@ -1,0 +1,50 @@
+body {
+    /* background-color: #FF0055; */
+    color: rgb(15, 178, 181);
+    font-size: 1.5em;
+    /* background-image: url(ass-love.gif); */
+    /* background-repeat: no-repeat; */
+    background-position: center;
+}
+
+div {
+    width: 60%;
+    text-align: center;
+    /* background-color: rgba(69, 89, 187, 0.235); */
+    margin: auto;
+    border: dashed 3px red;
+    padding: 10px 5px;
+}
+
+h2 {
+    color: rgb(0, 0, 0);
+    font-family: arial, verdana, sans-serif;
+    font-style: italic;
+    /* font-variant: small-caps; */
+    font-weight: bold;
+    /* text-decoration: underline; */
+    text-align: center;
+}
+
+p {
+    background-color: rgba(69, 89, 187, 0.235);
+    color: rgb(0, 0, 0);
+    font-size: 1.2em;
+}
+li{
+    /* display: inline; */
+    text-align: left;
+}
+a {
+    color: hotpink;
+    text-align: left;
+    
+}
+/* estamos creando DOS clases */
+a.blanco {
+    color: #FFBB00;
+}
+
+a.tinto {
+    color: #800000;
+}

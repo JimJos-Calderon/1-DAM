@@ -1,0 +1,31 @@
+div {
+    width: 60%;
+    /* text-align: center; */
+    background-color: rgba(69, 89, 187, 0.235);
+    margin: auto;
+    border: 1px solid navy;
+
+}
+
+h2 {
+    color: rgb(23, 159, 120);
+    font-family: arial, verdana, sans-serif;
+    font-style: italic;
+    /* font-variant: small-caps; */
+    font-weight: bold;
+    text-align: center;
+}
+
+p {
+    /* background-color: rgba(69, 89, 187, 0.235); */
+    color: navy;
+    font-size: 1.2em;
+    text-align: justify;
+    padding: 10px 10px ;
+}
+
+img#flota {
+    float: left;
+    margin: 20px 20px ;
+    width: 90%;
+}

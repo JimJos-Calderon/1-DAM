@@ -1,0 +1,57 @@
+/*POSICIONAMIENTO RELATIVO*/
+
+h1{
+    position:relative;
+    top: 100px;
+    left: 200px;
+    color: hotpink;
+}
+
+div {
+    /*width: 60%;
+    text-align: center; */
+    /* background-color: rgba(69, 89, 187, 0.235); */
+    float: left;
+    margin: auto;
+    padding: 10px;
+    border: 1px solid navy;
+}
+
+h2 {
+    color: hotpink;
+    font-family: arial, verdana, sans-serif;
+    font-style: italic;
+    /* font-variant: small-caps; */
+    font-weight: bold;
+}
+
+p {
+    /* background-color: rgba(69, 89, 187, 0.235); */
+    color: navy;
+    font-size: 1em;
+}
+
+#box1{
+    position: relative;
+    left: 150px;
+    top: 150px;
+}
+
+#box2{
+    position: relative;
+    left: 50px;
+    top: 300px;
+}
+
+#box3{
+    position: relative;
+    right: 50px;
+    top: -50px;
+}
+
+#box4{
+    position: relative;
+    right: -50px;
+    top: 200px;
+}
+

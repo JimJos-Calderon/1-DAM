@@ -1,0 +1,51 @@
+.box{
+    
+    text-align: left;
+    position:absolute;
+    border: 1px solid;
+    width: 8%;
+    height: 50%;
+
+}
+.box1{
+    text-align: left;
+    position:absolute;
+    border: 1px solid;
+    width: 8%;
+    height: 50%;
+    left: 9em;
+}
+.box2{
+    text-align: left;
+    position:absolute;
+    border: 1px solid;
+    width: 8%;
+    height: 50%;
+    left: 18em;
+}
+.box3{
+    text-align: left;
+    position:absolute;
+    border: 1px solid;
+    width: 8%;
+    height: 50%;
+    left: 27em;
+}
+.box4{
+    text-align: left;
+    position:absolute;
+    border: 1px solid;
+    width: 8%;
+    height: 50%;
+    left: 36em;
+    
+}
+.box5{
+    text-align: left;
+    position:absolute;
+    border: 1px solid;
+    width: 8%;
+    height: 50%;
+    left: 45em;
+    
+}

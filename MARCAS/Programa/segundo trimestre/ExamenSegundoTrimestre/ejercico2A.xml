@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ARBOLES xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="ejercicio2A.xsd">
+
+    <arbol>
+        <nombreLatin>Acer monspessulanum</nombreLatin>
+        <nombreComun>Arce de Montpellier, Arce menor</nombreComun>
+        <vegetacion>Caducifolio</vegetacion>
+        <altura>De 6 a 10 metros</altura>
+        <forma>Copa esférica.</forma>
+        <estructura>Tronco principal recto con bifurcaciones. Ramaje colgante</estructura>
+        <color estacion="primavera">Haz verde brillante, envés verde blanquecino</color>
+        <ResistenciaALasHeladas>Heladas fuertes (hasta -15ºC) </ResistenciaALasHeladas>
+    </arbol>
+
+    <arbol>
+        <nombreLatin>Olea europea</nombreLatin>
+        <nombreComun>Olivo</nombreComun>
+        <vegetacion>Perenne</vegetacion>
+        <altura> De 8 a 15 metros</altura>
+        <forma>Copa irregular.</forma>
+        <estructura>Tronco principal irregular con bifurcaciones. Ramaje tortuoso</estructura>
+        <color estacion="primavera">Haz verde oscuro, envés verde plateado</color>
+        <ResistenciaALasHeladas>Heladas medias (hasta -10ºC)</ResistenciaALasHeladas>
+    </arbol>
+
+    <arbol>
+        <nombreLatin>Platanus orientalis</nombreLatin>
+        <nombreComun>Plátano</nombreComun>
+        <vegetacion>Caducifolio</vegetacion>
+        <altura>De 20 a 25 metros</altura>
+        <forma>Copa ovoidal.</forma>
+        <estructura>Tronco principal recto. Ramaje expandido</estructura>
+        <color estacion="primavera">Haz verde medio, enves verde claro</color>
+        <color estacion="otoño">Ocre</color>
+        <ResistenciaALasHeladas>Heladas fuertes (hasta -20ºC)</ResistenciaALasHeladas>
+    </arbol>
+    <arbol>
+        <nombreLatin>Quercus ilex</nombreLatin>
+        <nombreComun>Encina</nombreComun>
+        <vegetacion>Perenne</vegetacion>
+        <altura>En torno a 25 metros</altura>
+        <forma>Copa esférica o elíptica irregular.</forma>
+        <estructura>Tronco principal recto. Ramaje tortuoso </estructura>
+        <color estacion="primavera">Plateado en hojas jóvenes. En hojas antiguas, haz verde oscuro,
+            envés plateado</color>
+        <ResistenciaALasHeladas>Heladas fuertes (hasta -15ºC)</ResistenciaALasHeladas>
+    </arbol>
+
+
+</ARBOLES> 

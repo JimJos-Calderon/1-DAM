@@ -1,0 +1,25 @@
+-- create database empresa;
+-- use empresa;
+CREATE TABLE empleado (
+    id SERIAL PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    apellido VARCHAR(100) NOT NULL,
+    salario DECIMAL(10,2) NOT NULL CHECK (salario >= 0),
+    departamento VARCHAR(100) NOT NULL,
+    fecha_contratacion DATE NOT NULL,
+    correo VARCHAR(150) UNIQUE NOT NULL,
+    telefono VARCHAR(20),
+    direccion TEXT
+);
+
+INSERT INTO empleado (nombre, apellido, salario, departamento, fecha_contratacion, correo, telefono, direccion) VALUES
+('Juan', 'Pérez', 2500.00, 'IT', '2020-05-15', 'juan.perez@email.com', '123456789', 'Calle 123, Ciudad A'),
+('María', 'González', 3200.00, 'Recursos Humanos', '2018-09-10', 'maria.gonzalez@email.com', '987654321', 'Avenida 45, Ciudad B'),
+('Carlos', 'Rodríguez', 2800.00, 'Marketing', '2019-07-21', 'carlos.rodriguez@email.com', '456789123', 'Calle 10, Ciudad C'),
+('Ana', 'López', 3100.00, 'Ventas', '2017-03-05', 'ana.lopez@email.com', '159753486', 'Avenida 89, Ciudad D'),
+('Luis', 'Fernández', 2700.00, 'IT', '2021-11-12', 'luis.fernandez@email.com', '753951258', 'Calle 77, Ciudad E'),
+('Sofía', 'Martínez', 3300.00, 'Finanzas', '2016-02-20', 'sofia.martinez@email.com', '852741963', 'Calle 15, Ciudad F'),
+('David', 'Ramírez', 2900.00, 'Marketing', '2019-10-30', 'david.ramirez@email.com', '369258147', 'Avenida 12, Ciudad G'),
+('Laura', 'Hernández', 3400.00, 'Recursos Humanos', '2015-06-18', 'laura.hernandez@email.com', '741852963', 'Calle 98, Ciudad H'),
+('Pedro', 'Torres', 2600.00, 'IT', '2022-01-25', 'pedro.torres@email.com', '258369147', 'Avenida 23, Ciudad I'),
+('Elena', 'Díaz', 3150.00, 'Ventas', '2018-04-14', 'elena.diaz@email.com', '159357486', 'Calle 36, Ciudad J');

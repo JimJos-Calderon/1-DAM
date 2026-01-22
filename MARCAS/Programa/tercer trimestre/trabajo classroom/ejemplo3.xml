@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<noticia xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="ejemplo3.xsd">
+    <titulo>Ha fallecido Jose Angel de la Casa</titulo>
+    <parrafo>El comentarista de fútbol ha fallecido a los 82 años de edad.</parrafo>
+    <grafico>Foto1</grafico>
+    <parrafo>Jose Angel de la Casa ha sido uno de los comentaristas más queridos del fútbol español.</parrafo>
+    <grafico>Foto2 22 Diciembre 1983</grafico>
+</noticia>

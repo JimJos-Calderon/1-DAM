@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+   <usuario nombre="Juan">
+      <edad>20</edad>
+      <altura>1.8</altura>
+      <casado>false</casado>
+      <hobbies>videojuegos</hobbies>
+      <hobbies>futbol</hobbies>
+      <hobbies>running</hobbies>
+      <dirección>
+         <calle>Pizarro</calle>
+         <numero>22</numero>
+         <cp>36204</cp>
+         <ciudad>Vigo</ciudad>
+      </dirección>
+   </usuario>
+</root>

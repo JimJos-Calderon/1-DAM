@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Defino el elemento raiz -->
+    <xs:element name="TVSCHEDULE">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="CHANNEL" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="NAME" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento complex Chanel -->
+    <xs:element name="CHANNEL">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="BANNER" />
+                <xs:element ref="DAY" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute ref="CHAN" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino loe elementos simples de channel -->
+    <xs:element name="BANNER" type="xs:string" />
+    <!-- Defino los elementos complex de Day -->
+    <xs:element name="DAY">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="DATE" type="xs:string" />
+                <xs:element ref="PROGRAMSLOT" minOccurs="0" maxOccurs="unbounded"/>
+                <xs:element ref="HOLIDAY" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino los elementos complex de PROGRAMSLOT -->
+    <xs:element name="PROGRAMSLOT">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="TIME" type="xs:string" />
+                <xs:element ref="TITLE" />
+                <xs:element ref="DESCRIPTION" minOccurs="0" />
+            </xs:sequence>
+            <xs:attribute ref="VTR" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino los elementos complex de TITLE -->
+    <xs:element name="TITLE">
+        <xs:complexType>
+            <xs:simpleContent>
+                <xs:extension base="xs:string">
+                    <xs:attribute name="RATING" />
+                    <xs:attribute name="LANGUAGE" />
+                </xs:extension>
+            </xs:simpleContent>
+        </xs:complexType>
+    </xs:element>
+    <!-- Defino el elemento simple de ProgramSlot -->
+    <xs:element name="DESCRIPTION" />
+
+    <!-- Defino el atributo de PROGRAMSLOT -->
+    <xs:attribute name="VTR" />
+
+    <!-- Defino el elemento simple de Day -->
+    <xs:element name="HOLIDAY" type="xs:string" />
+
+    <!-- Defino el atributo de CHANNEL -->
+    <xs:attribute name="CHAN" />
+
+
+</xs:schema>

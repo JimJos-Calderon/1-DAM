@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<per:persona xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:per="http://www.per.org/per"
+    xmlns:dir="http://www.dir.com/dir"
+    xsi:schemaLocation="http://www.per.org/per persona.xsd">
+
+    <per:nombre>Laura</per:nombre>
+    <per:edad>28</per:edad>
+
+    <dir:direccion>
+        <dir:calle>Av. Siempre Viva</dir:calle>
+        <dir:ciudad>Springfield</dir:ciudad>
+    </dir:direccion>
+</per:persona>

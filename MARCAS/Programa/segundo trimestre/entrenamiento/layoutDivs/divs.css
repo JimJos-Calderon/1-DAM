@@ -1,0 +1,33 @@
+
+.box{
+    border: 1px solid;
+    height: 70px;
+    width: 80%;
+}
+.box1{
+    position: absolute;
+    border: 1px solid;
+    top: 51%
+    ;
+    width: 20%;
+    height: 38%;
+    
+    
+}
+.box2{
+    
+    position: absolute;
+    top: 51%;
+    left: 33%;
+    width: 20%;
+    height: 38%;
+    border: 1px solid black;
+}
+.box3{
+    position: absolute;
+    border: 1px solid;
+    height: 38%;
+    width: 20%;
+    top: 51%;
+    left: 70%;
+}

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="editorial">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="cabecera"  />
+                <xs:element name="datos" type="datos" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:complexType name="cabecera">
+        <xs:sequence>
+            <xs:element name="informeVentas" type="xs:string" />
+            <xs:element name="titulo" type="xs:string" />
+            <xs:element name="descripcion" type="xs:string" />
+            <xs:element name="fechaInforme" type="xs:date" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="datos">
+        <xs:sequence>
+            <xs:element name="region" maxOccurs="unbounded" minOccurs="1" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="region">
+        <xs:attribute name="nombre" use="required">
+            <xs:simpleType>
+                <xs:restriction base="xs:string">
+                    <xs:enumeration value="Norte" />
+                    <xs:enumeration value="Centro" />
+                    <xs:enumeration value="Sur" />
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+    </xs:complexType>
+
+    <xs:complexType name="trimestre">
+        <xs:sequence>
+            <xs:element name="librosVendidos" />
+        </xs:sequence>
+        <xs:attribute name="numero" use="required">
+            <xs:simpleType>
+                <xs:restriction base="xs:integer">
+                    <xs:minInclusive value="1" />
+                    <xs:maxInclusive value="4" />
+                </xs:restriction>
+            </xs:simpleType>
+        </xs:attribute>
+    </xs:complexType>
+
+
+</xs:schema>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="formularios.css">
+</head>
+
+<body>
+    <div>
+        <h2>Rellena tu CV</h2>
+        <!-- aqui nuestro formulario simple -->
+        <!-- atencion si añadimos ficehros es probable que necesitemos
+        añadir algun atributo mas al formulario para que funcione -->
+        <form action="http://www.librosweb.es/maneja_formulario.php" method="post">
+
+            <label>Nombre:</label>
+            <input type="text" name="nombre" size="20" maxlength="10">
+            <label>Apellido:</label>
+            <input type="text" name="apellido" value="" size="20" maxlength="10">
+            <label>Contraseña:</label>
+            <input type="password" name="contraseña" value="">
+            <label>DNI:</label>
+            <input type="text" name="DNI" value="" size="20" maxlength="10">
+            <label>Sexo</label>
+            <input type="radio" name="sexo" value="hombre" checked="checked" /> <span>Hombre</span>
+            <input type="radio" name="sexo" value="mujer" /> <span>Mujer</span> <br>
+            <span>Incluir mi foto</span><input type="file" name="Fichero" id=""> <br>
+            
+            <input name="suscribir" type="checkbox" value="suscribir" checked= /> <span>Suscribirme al boletín de
+            novedades</span> <br>
+            <input type="submit" name="enviar" value="Guardar cambios" />
+            <input type="reset" name="limpiar" value="Borrar los datos introducidos" />
+
+
+
+        </form>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" >
+  <xs:element name="receta" type="TipoConjunto"/>
+    
+  <xs:complexType name="TipoConjunto">
+      <xs:sequence>
+        <xs:element name="titulo" type="xs:string"/>
+        <xs:element name="ingrediente" type="xs:string" maxOccurs="unbounded"/>
+        <xs:element name="procedimiento" type="xs:string" maxOccurs="unbounded"/>
+      </xs:sequence>
+    </xs:complexType>
+</xs:schema>

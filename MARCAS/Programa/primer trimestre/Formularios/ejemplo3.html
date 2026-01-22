@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejemplo fieldeset y legend</title>
+    <link rel="stylesheet" href="formularios.css">
+</head>
+
+<body>
+    <div>
+        <h2>Rellena tu CV</h2>
+        <!-- aqui nuestro formulario simple -->
+        <!-- atencion si añadimos ficehros es probable que necesitemos
+        añadir algun atributo mas al formulario para que funcione -->
+        <form action="maneja_formulario.php" method="post">
+            <fieldset>
+                <legend><label>Datos personales</label></legend>
+                <label for="Nom">Nombre</label> <br />
+                <input id="Nom" type="text" name="nombre" value="" />
+                <br />
+                <label for="Ape">Apellidos</label> <br />
+                <input id="Ape" type="text" name="apellidos" value="" />
+                <br />
+                <label for="DNI">DNI</label> <br />
+                <input id="DNI" type="text" name="dni" value="" size="10" maxlength="9" />
+            </fieldset>
+            <br>
+            <fieldset>
+                <legend>Datos de conexión</legend>
+                <label for="usu">Nombre de usuario</label><br />
+                <input id="usu" type="text" name="nombre" value="" maxlength="10" />
+                <br />
+                <label for="con">Contraseña</label><br />
+                <input id="con" type="password" name="password" value="" maxlength="10" />
+                <br />
+                <label for="rep">Repite la contraseña</label><br />
+                <input id="rep" type="password" name="password2" value="" maxlength="10" />
+            </fieldset>
+            <input type="submit" value="Aceptar">
+            <span>&nbsp;&nbsp;&nbsp;&nbsp;</span>
+            <input type="reset" value="Borrar">
+        </form>
+    </div>
+</body>
+
+</html>
+
+</html>

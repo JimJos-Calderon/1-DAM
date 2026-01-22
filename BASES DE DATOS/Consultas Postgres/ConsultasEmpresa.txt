@@ -1,0 +1,65 @@
+use empresa;
+/*select COUNT(id)
+from empleado*/
+
+/*select count(distinct departamento)
+from empleado*/
+
+/*select sum(salario) 
+from empleado*/
+
+/*select departamento, sum(salario)
+from empleado
+group by departamento */
+
+/*select AVG(salario)
+from empleado
+where departamento= 'IT'*/
+
+/*select nombre, apellido
+from empleado
+where salario > (select AVG(salario) from empleado)*/
+
+/*select nombre,apellido, 
+case when salario > (select AVG(salario) from empleado)then 'por encima' else 'por debajo' end as situacion
+from empleado e*/
+
+/*select nombre,apellido from empleado where salario=(select MAX(salario)from empleado)*/
+
+/*select GROUP_CONCAT(correo separator ', ') as CORREOS
+from empleado */
+
+/*select avg(hijos)
+from empleado*/
+
+/*select hijos as moda,count(hijos) as frecuencia
+from empleado
+group by empleado.hijos 
+order by frecuencia desc
+limit 1*/
+
+/*select stddev(hijos) as desviacion_estandar from empleado e */
+
+/*select concat(nombre,' ',apellido), LENGTH(nombre),upper (nombre) from empleado*/
+
+/*
+select nombre, SUBSTRING(telefono,1,3) from empleado e 
+*/
+
+/*select CONCAT(nombre,' ', apellido),LENGTH(nombre),LOWER(nombre) 
+from empleado
+select trim(' hola ') from empleado*/
+/*select replace(correo, '@', '#') from empleado*/
+/*select correo, position('@' in correo) from empleado*/
+
+/*
+select correo, substring(correo, position('@'in correo)+1)
+from empleado
+*/
+
+/*select right(correo,3) from empleado e */
+
+/*select nombre, ROUND(salario) from empleado*/
+
+
+

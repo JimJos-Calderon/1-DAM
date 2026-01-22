@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 15</title>
+    <link rel="stylesheet" href="formularios.css">
+</head>
+
+<body>
+    <div>
+        <h2><b>Rellena tu CV</b></h2>
+        <form action="php/jimmy.php">
+            <fieldset>
+                <legend>Datos personales</legend>
+                <label for="Provincia">Provincia</label>
+                <select name="selecciona" id="selecciona">
+                    <option value="selecciona">- selecciona -</option>
+                    <option value="Alava">Álava</option>
+                    <option value=" Albacete"> Albacete</option>
+                    <option value="Alicante">Alicante</option>
+                    <option value="Pontevedra">Pontevedra</option>
+                </select>
+                <br><br>
+                <label for="fecha">Fecha de nacimiento</label>
+                <input type="text" name="fecha" id="fecha" size="2" maxlength="2"><span>de</span>
+                <select name="mes" id="mes">
+                    <option value="Enero">Enero</option>
+                    <option value="Febrero">Febrero</option>
+                    <option value="Marzo">Marzo</option>
+                    <option value="Abril">Abril</option>
+                    <option value="Mayo">Mayo</option>
+                    <option value="Junio">Junio</option>
+                    <option value="Julio">Julio</option>
+                    <option value="Agosto">Agosto</option>
+                    <option value="Septiembre">Septiembre</option>
+                    <option value="Octubre">Octubre</option>
+                    <option value="Noviembre">Noviembre</option>
+                    <option value="Diciembre">Diciembre</option>
+                </select>
+                <span>de</span>
+                <input type="text" name="anho" id="anho" maxlength="4" size="4">
+                <br>
+                <label for="temas">Temas de interes</label>
+                <select multiple="multiple" size="5" id="temasDeInteres" name="temasDeInteres">
+                    <option value="1">asdasdasd</option>
+                    <option value="1">asdasdasd</option>
+                    <option value="1">asdasdasd</option>
+                    <option value="1">asdasdasd</option>
+                    <option value="1">asdasdasd</option>
+                    <option value="1">asdasdasd</option>
+                    <option value="1">asdasdasd</option>
+
+
+
+            </fieldset>
+
+
+        </form>
+    </div>
+
+</body>
+
+</html>

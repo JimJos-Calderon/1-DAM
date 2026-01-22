@@ -1,0 +1,23 @@
+package a;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class PrimoTest {
+
+	@Test
+	void calcularPrimo() {
+		Primo s=new Primo();
+		boolean r=s.esPrimo(11);
+		assertEquals(true,r);
+	}
+	
+	@Test
+	void calcularNoPrimo() {
+		Primo primos= new Primo();
+		boolean r=primos.esPrimo(12);
+		assertEquals(false,r);
+	}
+
+}

@@ -1,0 +1,29 @@
+package a;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class SumaTest {
+
+	@Test
+	void sumar2Enteros() {
+		suma s=new suma();
+		int r=s.sumar(2, 5);
+		assertEquals(7, r);
+			 
+	}
+	@Test
+	void sumarNegativos() {
+		suma s=new suma();
+		int r=s.sumar(-5, -2);
+		assertEquals(-7, r);
+	}
+	@Test
+	void sumarDecimales() {
+		suma s=new suma();
+		float r =s.sumar(1.4f, 2.1f);
+		assertEquals(3.5f,r);
+	}
+
+}

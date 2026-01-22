@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<lib:libro xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:lib="http://www.libinventao.org/policianuzlockera"
+    xmlns:ed="http://www.blabla.org/bla"
+    xsi:schemaLocation="http://www.libinventao.org/policianuzlockera libro.xsd">
+
+    <lib:titulo>1984</lib:titulo>
+    <lib:autor>George Orwell</lib:autor>
+    <lib:anio>1949</lib:anio>
+    <ed:editorial>
+        <ed:nombre>Secker and Warburg</ed:nombre>
+        <ed:pais>UK</ed:pais>
+    </ed:editorial>
+</lib:libro>

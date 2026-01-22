@@ -1,0 +1,83 @@
+
+=== CASA RURAL ===
+| ID Inmueble          | 1               |
+| Dirección            | Calle1          |
+| Área                 | 50              m² |
+| Precio Venta         | 75000,00        $ |
+| Distancia cabecera   | 13              km |
+| Altitud              | 10              m |
+| Número de pisos      | 2               |
+| Habitaciones         | 7               |
+| Baños                | 4               |
+============================
+Comisión: 5456.000000000001
+
+=== CASA EN CONJUNTO CERRADO ===
+| ID Inmueble            | 4               |
+| Dirección              | Calle 4         |
+| Área                   | 100             m² |
+| Precio Venta           | 245000,00       $ |
+| Número de pisos        | 1               |
+| Número de habitaciones | 4               |
+| Número de baños        | 2               |
+| Valor Administración   | 4,00            $ |
+| Tiene piscina          | No              |
+| Tiene campos deportivos | No              |
+===================================
+Comisión: 14220.0
+
+=== CASA INDEPENDIENTE ===
+| ID Inmueble          | 3               |
+| Dirección            | Casa3           |
+| Área                 | 10              m² |
+| Precio Venta         | 33000,00        $ |
+| Número de pisos      | 2               |
+| Habitaciones         | 5               |
+| Baños                | 3               |
+| Comisión             | 2401,00         € |
+=============================
+Comisión: 2401.0000000000005
+
+=== APARTAESTUDIO ===
+| ID Inmueble          | 4               |
+| Dirección            | Calle  4        |
+| Área                 | 10              m² |
+| Precio Venta         | 19000,00        $ |
+| Habitaciones         | 4               |
+| Baños                | 4               |
+===============================
+Comisión: 1010.0
+
+=== APARTAMENTO FAMILIAR ===
+| ID Inmueble            | 5                  |
+| Dirección              | Calle 5            |
+| Área                   | 10                 m² |
+| Precio Venta           | 24500,00           $ |
+| Habitaciones           | 5                  |
+| Baños                  | 5                  |
+| Valor Administración   | 5,00               $ |
+======================================
+Comisión: 1310.0
+
+=== LOCAL COMERCIAL ===
+| ID Inmueble          | 6               |
+| Dirección            | calle 6         |
+| Área                 | 10              m² |
+| Precio Venta         | 35000,00        $ |
+| Centro Comercial     | Eliptica        |
+==============================
+Comisión: 1050.0
+
+=== OFICINA ===
+| ID Inmueble          | 7               |
+| Dirección            | Calle 7         |
+| Área                 | 10              m² |
+| Precio Venta         | 39500,00        $ |
+| Oficina Gobierno     | No              |
+============================
+Comisión: 185.0
+
+ ==============================
+Precio total de venta: 471000.0
+Precio total de comision: 25632.0
+ ==============================

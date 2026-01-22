@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- 𝘥𝘦𝘧𝘪𝘯𝘰 𝘦𝘭 𝘦𝘭𝘦𝘮𝘦𝘯𝘵𝘰 𝘳𝘢𝘪𝘻 𝘲𝘶𝘦 𝘦𝘴 𝘮𝘦𝘯𝘶 -->
+    <xs:element name="menu">
+        <xs:complexType>
+            <xs:sequence maxOccurs="5">
+                <xs:element ref="food" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- defino el elemento food -->
+    <xs:element name="food">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="name" />
+                <xs:element ref="price" />
+                <xs:element ref="description" />
+                <xs:element ref="calories" />
+            </xs:sequence>
+            <xs:attribute ref="tipo" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <xs:attribute name="tipo">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="desayuno" />
+                <xs:enumeration value="comida" />
+                <xs:enumeration value="cena" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+
+
+    <!-- defino los elementos simples -->
+    <xs:element name="name" type="xs:string" />
+
+    <!-- defino el elemento price  -->
+    <xs:element name="price">
+        <xs:complexType>
+            <xs:simpleContent>
+                <xs:extension base="xs:double">
+                    <xs:attribute ref="divisa" use="optional" default="euro" />
+                </xs:extension>
+            </xs:simpleContent>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- delcaro las resticciones de divisa -->
+    <xs:attribute name="divisa">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="euro" />
+                <xs:enumeration value="libra" />
+                <xs:enumeration value="dolar" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+    <xs:element name="description" type="xs:string" />
+    <xs:element name="calories" type="xs:int" />
+</xs:schema>

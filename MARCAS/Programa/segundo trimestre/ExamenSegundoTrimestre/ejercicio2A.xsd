@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Defino el elemento raiz -->
+    <xs:element name="ARBOLES">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="arbol" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- Defino el elemento complex arbol -->
+    <xs:element name="arbol">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="nombreLatin" />
+                <xs:element ref="nombreComun" />
+                <xs:element ref="vegetacion" />
+                <xs:element ref="altura" />
+                <xs:element ref="forma" />
+                <xs:element ref="estructura" />
+                <xs:element ref="color" maxOccurs="unbounded" minOccurs="0"  />
+                <xs:element ref="ResistenciaALasHeladas" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- Defino los elementos simples -->
+    <xs:element name="nombreLatin" type="xs:string" />
+    <xs:element name="nombreComun" type="xs:string" />
+    <xs:element name="vegetacion" type="xs:string" />
+    <xs:element name="altura" type="xs:string" />
+    <xs:element name="forma" type="xs:string" />
+    <xs:element name="estructura" type="xs:string" />
+
+    <!-- Defino los atributos de color  -->
+    <xs:element name="color" >
+        <xs:complexType>
+            <xs:simpleContent>
+                <xs:extension base="xs:string">
+                    <xs:attribute name="estacion" use="required">
+                    </xs:attribute>
+                </xs:extension>
+            </xs:simpleContent>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- Defino elementos simples  -->
+    <xs:element name="ResistenciaALasHeladas" type="xs:string" />
+
+
+</xs:schema>

@@ -1,0 +1,74 @@
+body {
+    /* background-color: #FF0055; */
+    color: rgb(15, 178, 181);
+    font-size: 1.5em;
+    /* background-image: url(ass-love.gif); */
+    /* background-repeat: no-repeat; */
+    background-position: center;
+}
+
+h2 {
+    color: rgb(0, 0, 0);
+    font-family: arial, verdana, sans-serif;
+    font-style: italic;
+    /* font-variant: small-caps; */
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+p {
+    background-color: rgba(69, 89, 187, 0.235);
+    color: rgb(0, 0, 0);
+    font-size: 1.2em;
+
+}
+
+.izq {
+    text-align: left;
+}
+
+.just {
+    text-align: justify;
+}
+
+.der {
+    text-align: right;
+}
+
+.cen {
+    text-align: center;
+}
+table{
+    text-align: center;
+    margin: auto;
+}
+
+div {
+    width: 60%;
+    text-align: center;
+    /* background-color: rgba(69, 89, 187, 0.235); */
+    margin: auto;
+
+}
+a {
+    text-decoration: none;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+
+}
+a:link{
+    color: rgb(36, 125, 132);
+    text-decoration: overline;
+}
+a:visited{
+    color: brown;
+    text-decoration: line-through;
+}
+a:hover{
+    color: blueviolet;
+    letter-spacing: 5px;
+    font-size: 1em;
+}
+a:active{
+    color: peru;
+    text-orientation: sideways;
+}

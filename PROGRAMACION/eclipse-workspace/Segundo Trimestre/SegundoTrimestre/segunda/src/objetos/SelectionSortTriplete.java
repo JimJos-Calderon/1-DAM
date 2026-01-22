@@ -1,0 +1,82 @@
+package objetos;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+
+public class SelectionSortTriplete {
+
+    public static void main(String[] args) {
+        // Crear un arreglo de ejemplo
+        int[] array = new int[100];
+
+        Random random = new Random();
+
+        // Llenar el vector con números aleatorios entre 30 y 90
+        for (int i = 0; i < array.length; i++) {
+            array[i] = 30 + random.nextInt(61);
+        }
+
+        System.out.println("Arreglo original:");
+        imprimirArray(array);
+
+        // Ordenar el arreglo usando Selection Sort
+        selectionSort(array);
+
+        System.out.println("\nArreglo ordenado:");
+        imprimirArray(array);
+        // Método para implementar el algoritmo Selection Sort
+        System.out.println("\nArreglo ordenado:");
+        imprimirArray(array);
+
+        ArrayList<Integer> triplete = new ArrayList<>();
+
+        Map<Integer, Integer> frecuencia = new HashMap<>();
+
+        for (int num : array) {
+
+            frecuencia.put(num, frecuencia.getOrDefault(num, 0) + 1);
+        }
+
+        for (Map.Entry<Integer, Integer> pareja : frecuencia.entrySet()) {
+            System.out.println("Numero del array: " + pareja.getKey() + " ---> " + pareja.getValue());
+            if (pareja.getValue() >= 3) {
+                triplete.add(pareja.getKey());
+            }
+        }
+
+        System.out.println("Lista de tripletes: " + triplete);
+    }
+
+    // Método para implementar el algoritmo Selection Sort
+    public static void selectionSort(int[] array) {
+        int n = array.length;
+
+        // Recorrer todo el arreglo
+        for (int i = 0; i < n - 1; i++) {
+            // Encontrar el índice del elemento más pequeño en la sublista desordenada
+            int minIdx = i;
+            for (int j = i + 1; j < n; j++) {
+                if (array[j] < array[minIdx]) {
+                    minIdx = j;
+                }
+            }
+
+            // Intercambiar el elemento más pequeño con el primer elemento de la sublista
+            // desordenada
+            int temp = array[minIdx];
+            array[minIdx] = array[i];
+            array[i] = temp;
+        }
+    }
+
+    // Método para imprimir un arreglo
+    public static void imprimirArray(int[] array) {
+        for (int num : array) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+
+}

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- definicion del elemento raiz -->
+    <!-- no se puede usar ref con el elemento raiz  -->
+    <xs:element name="BOTANICA">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="PLANTA" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <!-- definicion del elemento complex y repetido llamado PLANTA -->
+    <xs:element name="PLANTA">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="COMUN" />
+                <xs:element ref="CIENTIFICO" />
+                <xs:element ref="ZONA" />
+                <xs:element ref="LUZ" />
+                <xs:element ref="PRECIO" />
+                <xs:element ref="DISPONIBILIDAD" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- definicion de los tipos simples -->
+    <xs:element name="COMUN" type="xs:string" />
+    <xs:element name="CIENTIFICO" type="xs:string" />
+    <!-- Podria declarar un tipo enumerado para el dato que corresponde a zona -->
+    <xs:element name="ZONA">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="2" />
+                <xs:enumeration value="3" />
+                <xs:enumeration value="4" />
+                <xs:enumeration value="5" />
+                <xs:enumeration value="6" />
+                <xs:enumeration value="7" />
+                <xs:enumeration value="Annual" />
+                <xs:enumeration value="3 - 5" />
+            </xs:restriction>
+
+        </xs:simpleType>
+
+    </xs:element>
+
+    <xs:element name="DISPONIBILIDAD" type="xs:long" />
+    <xs:element name="PRECIO" type="xs:string" />
+    <!-- <xs:element name="LUZ" type="xs:string" /> -->
+    <xs:element name="LUZ">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="Mostly Shady" />
+                <xs:enumeration value="Sun or Shade" />
+                <xs:enumeration value="Shade" />
+                <xs:enumeration value="Sunny" />
+                <xs:enumeration value="Sun" />
+                <xs:enumeration value="Mostly Sunny" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- PODRIA DECLARAR un TIPO ENUMERADO para el dato que corresponde a DISPONIBILIDAD -->
+    <!-- <xs:element name="DISPONIBILIDAD">
+        <xs:simpleType>
+            <xs:restriction base="xs:long">
+                <xs:enumeration value="031599" />
+                <xs:enumeration value="030699" />
+                <xs:enumeration value="051799" />
+                <xs:enumeration value="012099" />
+                <xs:enumeration value="041899" />
+                <xs:enumeration value="012699" />
+                <xs:enumeration value="010299" />
+                <xs:enumeration value="020199" />
+                <xs:enumeration value="060599" />
+                <xs:enumeration value="012299" />
+                <xs:enumeration value="021699" />
+                <xs:enumeration value="020199" />
+                <xs:enumeration value="042999" />
+                <xs:enumeration value="022199" />
+                <xs:enumeration value="032499" />
+                <xs:enumeration value="041399" />
+                <xs:enumeration value="122698" />
+                <xs:enumeration value="071099" />
+                <xs:enumeration value="050399" />
+                <xs:enumeration value="042799" />
+                <xs:enumeration value="061899" />
+                <xs:enumeration value="061099" />
+                <xs:enumeration value="040399" />
+                <xs:enumeration value="063099" />
+                <xs:enumeration value="052599" />
+                <xs:enumeration value="013099" />
+                <xs:enumeration value="051899" />
+                <xs:enumeration value="050299" />
+                <xs:enumeration value="071499" />
+                <xs:enumeration value="032799" />
+                <xs:enumeration value="051399" />
+                <xs:enumeration value="071199" />
+                <xs:enumeration value="022299" />
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element> -->
+</xs:schema>

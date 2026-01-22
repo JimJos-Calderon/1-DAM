@@ -1,0 +1,84 @@
+
+
+div {
+    width: 99%;
+    /* text-align: center; */
+    background-color: rgba(69, 89, 187, 0.235);
+    margin: 10px 10px 10px 10px;
+    padding: 10px 10px 10px 10px;
+    border: 1px solid navy;
+    
+
+}
+
+h2 {
+    color: black;
+    font-family: arial, verdana, sans-serif;
+    font-style: italic;
+    /* font-variant: small-caps; */
+    font-weight: bold;
+}
+
+p {
+    /* background-color: rgba(69, 89, 187, 0.235); */
+    color: navy;
+    font-size: 1em;
+   
+
+}
+
+img#flota{
+    float: left;
+    margin: 20px;
+    width: 30%;
+    max-width: 180px;
+    max-height: 180px;
+    
+    
+
+}
+
+/* Fin de las cosas que blotaban por encima
+es como un borrón y cuenta nueva */
+.para{
+    clear: both;
+
+
+}
+
+#columna1{
+float: left;
+width: 15%;
+padding: 0px;
+margin: 1px;
+}
+#columna2{
+    float: left;
+    width: 15%;
+    padding: 0px;
+    margin: 1px;
+}
+#columna3{
+    float: left;
+    width: 15%;
+    padding: 0px;
+    margin: 1px;
+}
+#columna4{
+    float: left;
+    width: 15%;
+    padding: 0px;
+    margin: 1px;
+}
+#columna5{
+    float: left;
+    width: 15%;
+    padding: 0px;
+    margin: 1px;
+}
+#columna6{
+    float: left;
+    width: 15%;
+    padding: 0px;
+    margin: 1px;
+}

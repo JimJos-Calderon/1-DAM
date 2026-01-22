@@ -1,0 +1,13 @@
+nombre: Juan
+edad: 20
+altura: 1.8
+casado: false
+hobbies:
+  - videojuegos
+  - futbol
+  - running
+dirección:
+  calle: Pizarro
+  numero: 22
+  cp: 36204
+  ciudad: Vigo

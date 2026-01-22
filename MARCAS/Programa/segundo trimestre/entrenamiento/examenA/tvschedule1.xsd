@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- defino el elemento raiz-->
+    <xs:element name="TVSCHEDULE">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="CHANNEL" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="NAME" type="xs:string"></xs:attribute>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- defino el elemento channel-->
+    <xs:element name="CHANNEL">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="BANNER" maxOccurs="unbounded" />
+                <xs:element ref="DAY" minOccurs="0" maxOccurs="unbounded"></xs:element>
+            </xs:sequence>
+            <xs:attribute name="CHAN" type="xs:string" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- defino el elemetno banner-->
+    <xs:element name="BANNER">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- day-->
+    <xs:element name="DAY">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="DATE"></xs:element>
+                <xs:element ref="PROGRAMSLOT" minOccurs="0" maxOccurs="unbounded"></xs:element>
+                <xs:element ref="HOLIDAY" minOccurs="0" maxOccurs="unbounded"></xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <!-- defino elementos de day-->
+    <!-- holiday-->
+    <xs:element name="HOLIDAY">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- DATE-->
+    <xs:element name="DATE">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- PROGRAMSLOT-->
+    <xs:element name="PROGRAMSLOT">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="TIME"></xs:element>
+                <xs:element ref="TITLE"></xs:element>
+                <xs:element ref="DESCRIPTION" minOccurs="0"></xs:element>
+            </xs:sequence>
+            <xs:attribute name="VTR" use="optional"></xs:attribute>
+        </xs:complexType>
+    </xs:element>
+    <!-- description-->
+    <xs:element name="DESCRIPTION">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!--TIME -->
+    <xs:element name="TIME">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- TITLE-->
+    <xs:element name="TITLE">
+        <xs:complexType>
+            <xs:simpleContent><!-- Si es complejo pones el simplecontent-->
+                <xs:extension base="xs:string">
+                    <xs:attribute name="RATING" use="optional" />
+                    <xs:attribute name="LANGUAGE" use="optional" />
+                </xs:extension>
+            </xs:simpleContent>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- fin tvschudele-->
+
+</xs:schema>

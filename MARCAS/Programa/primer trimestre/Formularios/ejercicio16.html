@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 16</title>
+    <link rel="stylesheet" href="formularios.css">
+</head>
+
+<body>
+    <div>
+        <h2><b>Información sobre el producto</b></h2>
+        <form action="php/jimmy.php">
+            <fieldset>
+                <legend>Datos básicos</legend>
+                <label for="Nombre">Nombre</label>
+                <input type="text" name="Nombre" id="Nombre" size="42">
+                <label for="Descr">Descripción</label>
+                <textarea name="Descr" id="Descr" rows="4" cols="40"></textarea>
+                <br>
+                <span>Foto</span><span>&nbsp;</span><input type="file" name="" id="">
+                <input type="checkbox" name="contador" id="contador"><span>Añadir contador de visitas</span>
+
+            </fieldset>
+            <fieldset>
+                <legend>Datos económicos</legend>
+                <label for="pre" class="sin">Precio</label>
+                <input type="text" name="precio" id="precio" size="2"> <span>€</span>
+                <label for="pre" class="sin">Impuestos</label>
+                <select name="imp" id="imp">
+                    <option value="">4%</option>
+                    <option value="">7%</option>
+                    <option value="">16%</option>
+                    <option value="">25%</option>
+                </select>
+                <br>
+                <label for="Pro">Promoción</label>
+                <input type="radio" name="promocion" id="Nin" checked><span>Ninguno</span><br>
+                <input type="radio" name="promocion" id="Trans"><span>Transporte gratuito</span><br>
+                <input type="radio" name="promocion" id="Desc"><span>Descuento 5%</span><br>
+
+            </fieldset>
+            <input type="submit" value="Enviar">
+            <input type="reset" value="Borrar">
+        </form>
+    </div>
+</body>
+
+</html>

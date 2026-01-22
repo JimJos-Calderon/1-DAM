@@ -1,0 +1,51 @@
+--drop table aeropuerto;
+--drop user terminal;
+create table aeropuerto (
+    id serial primary key,
+    nombre varchar(255) not null,
+    codigo varchar(10) not null,
+    ciudad varchar(50) not null,
+    estado varchar(50) not null
+);
+create table vuelo (
+    id serial primary key,
+    numero varchar(50) not null,
+    fecha_salida timestamp not null,
+    fecha_llegada timestamp not null,
+    constraint check_times check (fecha_salida < fecha_llegada),
+    estado varchar(50) DEFAULT 'Scheduled',
+    constraint check_states check  (estado in ('Scheduled', 'Cancelled','Delayed', 'Completed')),
+    id_aeropuerto_salida int not null,
+    foreign key (id_aeropuerto_salida) references aeropuerto (id) on delete  cascade,
+    id_aeropuerto_llegada int not null,
+    foreign key (id_aeropuerto_llegada) references aeropuerto (id) on delete  cascade
+);
+create table pasajero(
+	id serial primary key,
+	nombre varchar(100) not null,
+	apellidos varchar (255) not null,
+	email varchar (255)not null unique,
+	telefono varchar (20)
+);
+create table reserva(
+	id_vuelo int  not null,
+	id_pasajero int not null,
+	fecha_reserva timestamp not null default current_timestamp,
+	asiento varchar(4) not null,
+	primary key (id_vuelo, id_pasajero),
+	foreign key (id_vuelo) references vuelo(id) on delete cascade,
+	foreign key (id_pasajero) references pasajero(id) on delete cascade
+);
+create table personal(
+	id serial primary key,
+	nombre varchar(100) not null,
+	apellidos varchar (255) not null,
+	puesto varchar(100),
+	id_aeropuerto int not null,
+	foreign key (id_aeropuerto) references aeropuerto(id) on delete cascade
+);
+
+create user terminal with password 'Ad123412341234-';
+grant select
+on aeropuerto
+to terminal;

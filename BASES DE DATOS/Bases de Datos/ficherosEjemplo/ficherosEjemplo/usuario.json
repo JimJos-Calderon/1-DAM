@@ -1,0 +1,13 @@
+{
+    "nombre": "Juan",
+    "edad" : 26,
+    "casado": false,
+    "hobies": ["saltar","correr","comer"],
+    "direccion": {
+        "calle":"Hispanidad",
+        "numero": 33,
+        "pais": "España"
+    },
+    "nombre_pareja":null
+}
+juan,22,true,saltar,correr,comer,hispanidad,33

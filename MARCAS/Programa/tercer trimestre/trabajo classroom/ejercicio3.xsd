@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Defino el elemento raiz -->
+    <xs:element name="tienda">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="producto" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento producto -->
+    <xs:element name="producto">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="nombre" />
+                <xs:element ref="precio" />
+                <xs:element ref="cantidad" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino los elementos simples -->
+    <xs:element name="nombre" type="xs:string" />
+    <xs:element name="precio" type="xs:float" />
+    <xs:element name="cantidad" type="xs:int" />
+</xs:schema>

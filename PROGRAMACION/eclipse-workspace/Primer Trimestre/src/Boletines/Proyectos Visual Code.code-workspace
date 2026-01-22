@@ -1,0 +1,33 @@
+{
+	"folders": [
+		{
+			"name": "Proyectos Visual Code",
+			"path": "../../../../Documents/Proyectos Visual Code"
+		},
+		{
+			"name": "programa",
+			"path": "../../../../../../programa"
+		},
+		{
+			"name": "Programa",
+			"path": "../../../../Downloads/Programa"
+		},
+		{
+			"name": "eclipse-workspace",
+			"path": "../../.."
+		},
+		{
+			"name": "Entornos",
+			"path": "../../../../Documents/Entornos"
+		},
+		{
+			"path": "../../../../Documents/Bases de Datos/ficherosEjemplo/ficherosEjemplo"
+		},
+		{
+			"path": "../../../../Documents/Examen marcas"
+		}
+	],
+	"settings": {
+		"java.debug.settings.onBuildFailureProceed": true
+	}
+}

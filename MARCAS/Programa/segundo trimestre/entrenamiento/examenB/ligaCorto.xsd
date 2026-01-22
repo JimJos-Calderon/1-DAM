@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- defino el elemento raiz-->
+    <xs:element name="liga">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="jornada" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+ <!-- defino jornada-->
+    <xs:element name="jornada">
+        <xs:complexType>
+    <xs:sequence>
+    <xs:element ref="partido" maxOccurs="unbounded"></xs:element>
+    </xs:sequence>
+    <xs:attribute name="num" type="xs:int"></xs:attribute>
+        </xs:complexType>
+    </xs:element>
+
+<!-- partido-->
+<xs:element name="partido">
+<xs:complexType>
+<xs:sequence>
+<xs:element ref="dia"></xs:element>
+<xs:element ref="equipo" maxOccurs="2"></xs:element>
+</xs:sequence>
+<xs:attribute name="num" type="xs:int"></xs:attribute>
+</xs:complexType>
+</xs:element>
+
+
+<!-- equipo-->
+<xs:element name="equipo">
+<xs:complexType>
+ <xs:sequence>
+ <xs:element ref="nombre"></xs:element>
+ <xs:element ref="resultado"></xs:element>
+ <xs:element ref="goles" minOccurs="0"></xs:element>
+ </xs:sequence>
+ <xs:attribute ref="juega" ></xs:attribute>
+</xs:complexType>
+</xs:element>
+
+<!-- elementos de equipo-->
+<!-- nombre-->
+<xs:element name="nombre">
+<xs:simpleType>
+<xs:restriction base="xs:string"></xs:restriction>
+</xs:simpleType>
+</xs:element>
+
+<!-- resultado-->
+<xs:element name="resultado">
+<xs:simpleType>
+<xs:restriction base="xs:int"></xs:restriction>
+</xs:simpleType>
+</xs:element>
+
+<!-- goles-->
+<xs:element name="goles">
+<xs:complexType>
+<xs:sequence >
+<xs:element ref="jugador" minOccurs="0" maxOccurs="unbounded"></xs:element>
+</xs:sequence>
+</xs:complexType>
+</xs:element>
+
+<!-- elemento jugador-->
+<xs:element name="jugador">
+<xs:simpleType>
+<xs:restriction base="xs:string"></xs:restriction>
+</xs:simpleType>
+</xs:element>
+
+<!-- atr juega-->
+<xs:attribute name="juega">
+<xs:simpleType>
+<xs:restriction base="xs:string">
+<xs:enumeration value="local"></xs:enumeration>
+<xs:enumeration value="visitante"></xs:enumeration>
+</xs:restriction>
+</xs:simpleType>
+</xs:attribute>
+
+
+<!-- fin elementos equipo-->
+
+<!--dia -->
+<xs:element name="dia">
+<xs:simpleType>
+<xs:restriction base="xs:string"></xs:restriction>
+</xs:simpleType>
+</xs:element>
+
+
+
+
+
+
+
+    <!-- FIN LIGA -->
+</xs:schema>

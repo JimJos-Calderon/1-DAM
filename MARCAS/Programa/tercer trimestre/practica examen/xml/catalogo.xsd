@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- defino el elemento raiz-->
+    <xs:element name="catalog" type="tipoCatalogo"/>
+
+    <!--declaracion de tipo de dato para tipoCatalogo-->
+    <xs:complexType name="tipoCatalogo">
+        <xs:sequence>
+            <xs:element name="book" type="tipoLibro" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+
+ <!-- defino tipoLibro-->
+    <xs:complexType name="tipoLibro"> 
+        <xs:sequence>
+            <xs:element name="title" type="tipoTitle"></xs:element>
+            <xs:element name="author" type="tipoAuthor"></xs:element>
+            <xs:element name="year" type="tipoYear"></xs:element>
+            <xs:element name="publisher" type="tipoPublisher"></xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+<!-- defino elementos de tipoLibro-->
+<!-- tipoTitle-->
+<xs:simpleType name="tipoTitle">
+    <xs:restriction base="xs:string">   
+        <xs:maxLength value="100"></xs:maxLength>
+    </xs:restriction>
+</xs:simpleType>
+
+<!-- tipoAuthor-->
+<xs:simpleType name="tipoAuthor">
+    <xs:restriction base="xs:string">
+        <xs:maxLength value="100"></xs:maxLength>
+    </xs:restriction>
+</xs:simpleType>
+
+<!-- tipoYear-->
+<xs:simpleType name="tipoYear">
+    <xs:restriction base="xs:gYear">
+        <xs:minInclusive value="1960"/>
+        <xs:maxExclusive value="2050"/>
+    </xs:restriction>
+</xs:simpleType>
+
+<!-- tipoPublisher-->
+<xs:simpleType name="tipoPublisher">
+    <xs:restriction base="xs:string">
+        <xs:enumeration value="Addison-Wesley"></xs:enumeration>
+        <xs:enumeration value="Prentice Hall"></xs:enumeration>
+        <xs:enumeration value="MIT Press"></xs:enumeration>
+    </xs:restriction>
+</xs:simpleType>
+
+<!-- fin catalog-->
+</xs:schema>

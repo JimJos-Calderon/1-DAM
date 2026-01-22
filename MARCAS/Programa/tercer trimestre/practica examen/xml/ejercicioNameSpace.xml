@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<doc:document xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:doc="http://ejemplo.org/doc"
+    xmlns:html="http://www.w3.org/1999/xhtml"
+    xsi:schemaLocation="http://ejemplo.org/doc ejercicioNameSpace.xsd">
+    
+    <doc:title>Titulo</doc:title>
+    <doc:content>
+        <html:html>
+            <html:head>
+                <html:title>titulo</html:title>
+            </html:head>
+            <html:body>
+                <html:p>cosas del documento</html:p>
+            </html:body>
+        </html:html>
+    </doc:content>
+    <doc:author>Juan</doc:author>
+</doc:document>

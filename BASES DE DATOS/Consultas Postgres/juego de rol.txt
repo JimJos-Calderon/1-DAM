@@ -1,0 +1,374 @@
+DROP TABLE IF EXISTS progresoMisiones;
+DROP TABLE IF EXISTS misiones;
+DROP TABLE IF EXISTS inventarios;
+DROP TABLE IF EXISTS objetos;
+DROP TABLE IF EXISTS habilidades;
+DROP TABLE IF EXISTS personajes;
+DROP TABLE IF EXISTS clases;
+DROP TABLE IF EXISTS jugadores;
+-- Tabla de Jugadores
+CREATE TABLE if not exists jugadores (
+   id INT PRIMARY KEY auto_increment,
+   nombre VARCHAR(50) NOT NULL,
+   correo VARCHAR(100) UNIQUE NOT NULL,
+   fechaRegistro TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+   ultimaConexion TIMESTAMP NULL DEFAULT NULL,
+   nivelCuenta INT DEFAULT 1 CHECK (nivelCuenta >= 1)
+);
+-- Tabla de Clases de Personajes
+CREATE TABLE if not exists clases (
+   id INT PRIMARY KEY auto_increment,
+   nombre VARCHAR(50) UNIQUE NOT NULL,
+   descripcion TEXT NOT NULL
+);
+-- Tabla de Personajes
+CREATE TABLE if not exists personajes (
+   id INT PRIMARY KEY auto_increment,
+   jugadorId INT NOT NULL,
+   claseId INT NOT NULL,
+   nombre VARCHAR(50) NOT NULL,
+   nivel INT DEFAULT 1 CHECK (nivel >= 1),
+   experiencia INT DEFAULT 0 CHECK (experiencia >= 0),
+   salud INT DEFAULT 100 CHECK (salud >= 0),
+   mana INT DEFAULT 100 CHECK (mana >= 0),
+   oro INT DEFAULT 0 CHECK (oro >= 0),
+   estado ENUM('vivo', 'muerto', 'descansando') DEFAULT 'vivo',
+   ubicacion VARCHAR(100) DEFAULT 'Ciudad Inicial',
+   fechaCreacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+   FOREIGN KEY (jugadorId) REFERENCES jugadores(id) ON DELETE CASCADE,
+   FOREIGN KEY (claseId) REFERENCES clases(id) ON DELETE RESTRICT
+);
+-- Tabla de Habilidades
+CREATE TABLE if not exists habilidades (
+   id INT PRIMARY KEY auto_increment,
+   claseId INT NOT NULL,
+   nombre VARCHAR(50) NOT NULL,
+   descripcion TEXT NOT NULL,
+   FOREIGN KEY (claseId) REFERENCES clases(id) ON DELETE CASCADE
+);
+-- Tabla de Objetos
+CREATE TABLE if not exists objetos (
+   id INT PRIMARY KEY auto_increment,
+   nombre VARCHAR(50) NOT NULL,
+   tipo ENUM('arma', 'armadura', 'pocion', 'otro') NOT NULL,
+   descripcion TEXT NOT NULL,
+   efecto TEXT,
+   rareza ENUM('comun', 'raro', 'epico', 'legendario') DEFAULT 'comun',
+   precio INT CHECK (precio >= 0),
+   usoLimitado BOOLEAN DEFAULT FALSE
+);
+-- Tabla de Inventario de Personajes
+CREATE TABLE if not exists inventarios (
+   personajeId INT NOT NULL,
+   objetoId INT NOT NULL,
+   cantidad INT DEFAULT 1 CHECK (cantidad >= 1),
+   durabilidad INT DEFAULT 100 CHECK (durabilidad >= 0 AND durabilidad <= 100),
+   PRIMARY KEY (personajeId, objetoId),
+   FOREIGN KEY (personajeId) REFERENCES personajes(id) ON DELETE CASCADE,
+   FOREIGN KEY (objetoId) REFERENCES objetos(id) ON DELETE CASCADE
+);
+-- Tabla de Misiones
+CREATE TABLE if not exists misiones (
+   id INT PRIMARY KEY auto_increment,
+   nombre VARCHAR(100) NOT NULL,
+   descripcion TEXT NOT NULL,
+   experienciaRecompensa INT CHECK (experienciaRecompensa >= 0),
+   oroRecompensa INT DEFAULT 0 CHECK (oroRecompensa >= 0),
+   objetoRecompensaId INT NULL,
+   nivelRequerido INT DEFAULT 1 CHECK (nivelRequerido >= 1),
+   tipo ENUM('principal', 'secundaria', 'diaria') DEFAULT 'secundaria',
+   FOREIGN KEY (objetoRecompensaId) REFERENCES objetos(id) ON DELETE SET NULL
+);
+-- Tabla de Progreso de Misiones
+CREATE TABLE if not exists progresoMisiones (
+   personajeId INT NOT NULL,
+   misionId INT NOT NULL,
+   estado ENUM('aceptada', 'completada') NOT NULL,
+   PRIMARY KEY (personajeId, misionId),
+   FOREIGN KEY (personajeId) REFERENCES personajes(id) ON DELETE CASCADE,
+   FOREIGN KEY (misionId) REFERENCES misiones(id) ON DELETE CASCADE
+);
+
+
+
+INSERT INTO jugadores (nombre, correo, fechaRegistro, ultimaConexion, nivelCuenta) VALUES
+('Carlos Gomez', 'carlos.gomez@email.com', '2024-01-10', '2024-02-10', 5),
+('Laura Ruiz', 'laura.ruiz@email.com', '2024-02-01', '2024-02-11', 8),
+('Daniel Torres', 'daniel.torres@email.com', '2024-01-20', '2024-02-09', 3),
+('Sofia Fernandez', 'sofia.fernandez@email.com', '2024-01-25', '2024-02-12', 10),
+('Miguel Salazar', 'miguel.salazar@email.com', '2024-02-05', null, 1);
+INSERT INTO clases (nombre, descripcion) VALUES
+('Guerrero', 'Especializado en combate cuerpo a cuerpo y alta resistencia.'),
+('Mago', 'Dominio de la magia con ataques a distancia y control de elementos.'),
+('Arquero', 'Experto en el uso del arco y ataques de precisión.'),
+('Asesino', 'Especializado en sigilo y ataques críticos.'),
+('Paladín', 'Un guerrero sagrado con habilidades curativas y defensivas.');
+INSERT INTO personajes (jugadorId, claseId, nombre, nivel, experiencia, salud, mana, oro, estado, ubicacion) VALUES
+(1, 1, 'Grommash', 14, 5000, 180, 60, 1200, 'vivo', 'Fortaleza de Hierro'),
+(1, 2, 'Azelia', 9, 2300, 90, 180, 700, 'vivo', 'Santuario Arcano'),
+(2, 3, 'Eldrin', 10, 2900, 120, 75, 450, 'vivo', 'Bosques del Norte'),
+(2, 4, 'Nyx', 12, 3600, 100, 85, 900, 'descansando', 'Sótano de la Hermandad'),
+(3, 5, 'Seraphin', 18, 6800, 250, 120, 2000, 'vivo', 'Capilla del Alba'),
+(3, 1, 'Kragg', 7, 1500, 160, 40, 320, 'vivo', 'Montañas Sombrías'),
+(4, 2, 'Zephira', 11, 3100, 80, 200, 650, 'vivo', 'Biblioteca Mística'),
+(4, 3, 'Arandil', 6, 1400, 100, 90, 210, 'vivo', 'Ruinas Antiguas'),
+(4, 4, 'Silas', 9, 2100, 110, 70, 400, 'vivo', 'Túneles Oscuros'),
+(4, 5, 'Valtor', 16, 5500, 230, 130, 1800, 'vivo', 'Fortaleza del Rey'),
+(1, 1, 'Draven', 8, 1800, 140, 50, 380, 'vivo', 'Arena de Combate'),
+(2, 2, 'Celestia', 13, 4000, 100, 220, 1100, 'vivo', 'Picos de Hielo'),
+(3, 3, 'Thalior', 5, 1100, 90, 70, 180, 'vivo', 'Llanuras Salvajes'),
+(4, 4, 'Ravyn', 10, 2800, 95, 95, 600, 'vivo', 'Castillo Abandonado'),
+(4, 5, 'Lucan', 20, 8000, 280, 150, 2500, 'vivo', 'Templo de los Dioses');
+INSERT INTO habilidades (claseId, nombre, descripcion) VALUES
+-- 🛡️ Guerrero (ClaseId = 1)
+(1, 'Carga Feroz', 'El guerrero embiste con su escudo, aturdiendo al enemigo.'),
+(1, 'Golpe Aplastante', 'Un ataque devastador que puede romper la defensa enemiga.'),
+(1, 'Furia Berserker', 'Aumenta el daño a cambio de reducir la defensa.'),
+(1, 'Muro de Acero', 'Incrementa la defensa durante un tiempo determinado.'),
+(1, 'Torbellino', 'Ataca a todos los enemigos cercanos con un giro rápido.'),
+(1, 'Contraataque', 'Si es golpeado, responde con un ataque inmediato.'),
+(1, 'Rugido de Batalla', 'Inspira a los aliados aumentando su ataque y defensa.'),
+(1, 'Embate Titánico', 'Golpea con tal fuerza que derriba a los enemigos cercanos.'),
+-- 🔥 Mago (ClaseId = 2)
+(2, 'Tormenta de Hielo', 'Invoca una tormenta helada que reduce la velocidad del enemigo.'),
+(2, 'Descarga Eléctrica', 'Lanza un rayo que puede paralizar al enemigo.'),
+(2, 'Explosión Arcana', 'Provoca una explosión de energía mágica a su alrededor.'),
+(2, 'Conjurar Elemental', 'Invoca un elemental de fuego o hielo para que ataque.'),
+(2, 'Esfera de Magia Pura', 'Lanza una esfera de energía mágica que ignora defensas.'),
+(2, 'Teletransportación Corta', 'Permite moverse instantáneamente a una corta distancia.'),
+(2, 'Barrera de Mana', 'Crea un escudo de mana que absorbe daño.'),
+-- 🎯 Arquero (ClaseId = 3)
+(3, 'Disparo Preciso', 'Un disparo con gran precisión que aumenta el daño crítico.'),
+(3, 'Flecha Explosiva', 'Dispara una flecha que explota al impactar.'),
+(3, 'Disparo Rápido', 'Lanza varias flechas en rápida sucesión.'),
+(3, 'Flecha de Hielo', 'Dispara una flecha que congela al enemigo temporalmente.'),
+(3, 'Lluvia de Flechas', 'Dispara una ráfaga de flechas sobre una zona amplia.'),
+(3, 'Ojo de Halcón', 'Aumenta la precisión y el daño a larga distancia.'),
+-- 🗡️ Asesino (ClaseId = 4)
+(4, 'Daga Sombría', 'Un ataque rápido que aumenta el daño crítico.'),
+(4, 'Ataque Letal', 'Un golpe certero que inflige daño masivo.'),
+(4, 'Paso Fantasmal', 'Permite moverse rápidamente sin ser detectado.'),
+(4, 'Veneno Mortal', 'Envenena al enemigo reduciendo su salud con el tiempo.'),
+(4, 'Golpe en la Garganta', 'Silencia al enemigo impidiéndole usar habilidades.'),
+-- ⚔️ Paladín (ClaseId = 5)
+(5, 'Curación Divina', 'Recupera una gran cantidad de salud propia o de un aliado.'),
+(5, 'Escudo Sagrado', 'Genera un escudo protector que absorbe daño.'),
+(5, 'Martillo de la Justicia', 'Lanza un martillo sagrado que aturde al enemigo.'),
+(5, 'Luz Purificadora', 'Elimina efectos negativos de sí mismo o aliados.'),
+(5, 'Juicio Divino', 'Un ataque que inflige daño y cura ligeramente al paladín.'),
+(5, 'Aura de Protección', 'Reduce el daño recibido por todos los aliados cercanos.');
+INSERT INTO objetos (nombre, tipo, descripcion, efecto, rareza, precio, usoLimitado) VALUES
+-- ⚔️ Armas
+('Espada de Acero', 'arma', 'Espada básica de acero.', 'Aumenta el daño físico en 10 puntos.', 'comun', 150, FALSE),
+('Hacha de Batalla', 'arma', 'Hacha pesada con gran filo.', 'Inflige daño adicional a enemigos acorazados.', 'raro', 400, FALSE),
+('Daga Envenenada', 'arma', 'Daga con veneno mortal.', 'Causa daño por veneno durante 5 segundos.', 'epico', 750, FALSE),
+('Arco Élfico', 'arma', 'Arco de madera mágica.', 'Aumenta la precisión en un 15%.', 'epico', 900, FALSE),
+('Bastón Arcano', 'arma', 'Bastón imbuido con magia ancestral.', 'Aumenta el poder mágico en 20 puntos.', 'legendario', 2000, FALSE),
+('Lanza de la Luz', 'arma', 'Lanza bendecida por los dioses.', 'Inflige daño extra contra no-muertos.', 'legendario', 2500, FALSE),
+('Martillo de Guerra', 'arma', 'Martillo con gran poder destructivo.', 'Puede aturdir al enemigo.', 'raro', 850, FALSE),
+('Espada de Fuego', 'arma', 'Espada encantada con llamas.', 'Inflige daño de fuego adicional.', 'epico', 1500, FALSE),
+('Katana Sombría', 'arma', 'Katana con filo sobrenatural.', 'Golpes críticos tienen mayor probabilidad.', 'legendario', 3000, FALSE),
+('Doble Daga Lunar', 'arma', 'Dos dagas rápidas y precisas.', 'Permite ataques dobles en combate.', 'epico', 1800, FALSE),
+-- 🛡️ Armaduras
+('Armadura de Cuero', 'armadura', 'Ligera y flexible.', 'Reduce el daño recibido en 5%.', 'comun', 200, FALSE),
+('Cota de Mallas', 'armadura', 'Armadura resistente de anillos metálicos.', 'Reduce daño físico en 10 puntos.', 'raro', 700, FALSE),
+('Armadura de Dragón', 'armadura', 'Forjada con escamas de dragón.', 'Reduce daño en un 20%.', 'legendario', 5000, FALSE),
+('Casco de Gladiador', 'armadura', 'Casco usado en la arena de combate.', 'Aumenta la resistencia en 10%.', 'raro', 600, FALSE),
+('Botas de Velocidad', 'armadura', 'Permiten moverse más rápido.', 'Aumenta la velocidad en 20%.', 'epico', 1500, FALSE),
+('Escudo del Guardián', 'armadura', 'Un escudo resistente con grabados antiguos.', 'Refleja el 5% del daño recibido.', 'legendario', 2000, FALSE),
+('Túnica de Sabio', 'armadura', 'Vestimenta de antiguos hechiceros.', 'Aumenta la regeneración de mana.', 'raro', 800, FALSE),
+('Guantes de Asesino', 'armadura', 'Guantes diseñados para sigilo.', 'Aumenta el daño crítico.', 'epico', 1200, FALSE),
+('Armadura de Cristal', 'armadura', 'Hecha con fragmentos de cristal encantado.', 'Reduce daño mágico recibido.', 'legendario', 3500, FALSE),
+('Pechera del Fénix', 'armadura', 'Forjada con plumas de un fénix.', 'Revive al portador una vez.', 'legendario', 5000, TRUE),
+-- 🧪 Pociones y Consumibles
+('Poción de Salud', 'pocion', 'Recupera 50 puntos de salud.', 'Restaura vida.', 'comun', 100, TRUE),
+('Poción de Mana', 'pocion', 'Recupera 50 puntos de mana.', 'Restaura energia mágica.', 'comun', 120, TRUE),
+('Elixir de Fuerza', 'pocion', 'Aumenta el daño durante 30 segundos.', 'Potencia ataques.', 'raro', 500, TRUE),
+('Poción de Invisibilidad', 'pocion', 'Otorga invisibilidad por 10 segundos.', 'Desaparece temporalmente.', 'epico', 1000, TRUE),
+('Antídoto', 'pocion', 'Elimina cualquier tipo de veneno.', 'Cura veneno.', 'comun', 80, TRUE),
+('Elixir del Dragón', 'pocion', 'Duplica la velocidad de ataque por 20 segundos.', 'Aumenta ataque.', 'legendario', 2500, TRUE),
+('Extracto de Sombra', 'pocion', 'Aumenta la evasión en un 30% durante 15 segundos.', 'Mejora esquivas.', 'raro', 700, TRUE),
+('Brebaje de Resistencia', 'pocion', 'Reduce el daño recibido un 15% por 30 segundos.', 'Aumenta resistencia.', 'raro', 600, TRUE),
+('Poción de Restauración', 'pocion', 'Cura salud y mana al 100%.', 'Restaura completamente.', 'legendario', 3000, TRUE),
+('Sangre de Titán', 'pocion', 'Duplica la vida máxima durante 1 minuto.', 'Aumenta resistencia temporalmente.', 'legendario', 5000, TRUE),
+-- ✨ Objetos Mágicos y Varios
+('Amuleto de Protección', 'otro', 'Amuleto encantado contra ataques mágicos.', 'Reduce daño mágico en un 15%.', 'raro', 900, FALSE),
+('Anillo de la Eternidad', 'otro', 'Otorga inmortalidad temporal.', 'Resucita al portador una vez.', 'legendario', 7000, TRUE),
+('Gema del Alma', 'otro', 'Piedra mágica que permite la resurrección una vez.', 'Revive al portador.', 'legendario', 5000, TRUE),
+('Libro de los Ancestros', 'otro', 'Contiene conocimientos olvidados.', 'Aumenta la experiencia obtenida.', 'epico', 2500, FALSE),
+('Pergamino de Invocación', 'otro', 'Permite invocar una criatura para ayudar en combate.', 'Invoca un aliado temporal.', 'epico', 2000, TRUE),
+('Orbe de la Tormenta', 'otro', 'Contiene el poder de una tormenta.', 'Ataca con rayos a los enemigos cercanos.', 'legendario', 6000, FALSE),
+('Collar de la Noche', 'otro', 'Permite ver en la oscuridad total.', 'Aumenta la visión en lugares oscuros.', 'raro', 750, FALSE),
+('Runa del Destino', 'otro', 'Un objeto de poder místico.', 'Aumenta todas las estadísticas por 5 minutos.', 'legendario', 8000, TRUE),
+('Máscara del Ladrón', 'otro', 'Facilita el robo y la evasión de enemigos.', 'Aumenta el sigilo.', 'raro', 1200, FALSE),
+('Brújula del Viajero', 'otro', 'Siempre apunta al destino deseado.', 'Reduce el tiempo de viaje.', 'epico', 3000, FALSE);
+INSERT INTO inventarios (personajeId, objetoId, cantidad, durabilidad) VALUES
+(1, 1, 1, 95),  -- Espada de Acero
+(1, 6, 1, 100), -- Lanza de la Luz
+(1, 12, 1, 90), -- Casco de Gladiador
+(6, 2, 1, 80),  -- Hacha de Batalla
+(6, 7, 1, 100), -- Martillo de Guerra
+(11, 8, 1, 90),  -- Espada de Fuego
+(11, 19, 1, 95), -- Poción de Invisibilidad
+(11, 24, 1, 100), -- Libro de los Ancestros
+(11, 28, 1, 85), -- Brújula del Viajero
+(2, 5, 1, 100),  -- Bastón Arcano
+(2, 9, 1, 85),   -- Katana Sombría
+(2, 14, 1, 95),  -- Túnica de Sabio
+(2, 17, 2, 100), -- Poción de Mana
+(7, 10, 1, 100), -- Doble Daga Lunar
+(7, 11, 1, 90),  -- Martillo de Guerra
+(7, 15, 1, 85),  -- Guantes de Asesino
+(7, 21, 2, 100), -- Antídoto
+(7, 30, 1, 95),  -- Máscara del Ladrón
+(12, 3, 1, 100), -- Daga Envenenada
+(12, 27, 1, 85), -- Collar de la Noche
+(12, 29, 1, 95), -- Runa del Destino
+(12, 31, 1, 100), -- Espada de la Luz
+(12, 23, 1, 90), -- Anillo de la Eternidad
+(3, 4, 1, 100),  -- Arco Élfico
+(3, 12, 1, 95),  -- Casco de Gladiador
+(8, 14, 1, 85),  -- Túnica de Sabio
+(8, 17, 2, 100), -- Poción de Mana
+(8, 20, 1, 95),  -- Amuleto de Protección
+(8, 28, 1, 80),  -- Brújula del Viajero
+(13, 3, 1, 100), -- Daga Envenenada
+(13, 27, 1, 90), -- Collar de la Noche
+(13, 29, 1, 95), -- Runa del Destino
+(13, 31, 1, 85), -- Espada de la Luz
+(13, 23, 1, 95), -- Anillo de la Eternidad
+(4, 3, 1, 95),  -- Daga Envenenada
+(4, 10, 1, 100), -- Doble Daga Lunar
+(4, 15, 1, 85),  -- Guantes de Asesino
+(4, 19, 1, 95),  -- Poción de Invisibilidad
+(9, 27, 1, 100), -- Collar de la Noche
+(9, 28, 1, 90),  -- Brújula del Viajero
+(9, 29, 1, 95),  -- Runa del Destino
+(9, 30, 1, 85),  -- Máscara del Ladrón
+(9, 23, 1, 95),  -- Anillo de la Eternidad
+(14, 1, 1, 100), -- Espada de Acero
+(14, 6, 1, 90),  -- Lanza de la Luz
+(14, 12, 1, 95), -- Casco de Gladiador
+(14, 16, 3, 100), -- Poción de Salud
+(14, 20, 1, 85), -- Amuleto de Protección
+(5, 6, 1, 95),  -- Lanza de la Luz
+(5, 9, 1, 100), -- Katana Sombría
+(5, 13, 1, 85), -- Cota de Mallas
+(5, 18, 2, 100), -- Elixir de Fuerza
+(5, 22, 1, 80), -- Gema del Alma
+(10, 12, 1, 95), -- Casco de Gladiador
+(10, 14, 1, 85), -- Túnica de Sabio
+(10, 17, 2, 100), -- Poción de Mana
+(10, 20, 1, 95), -- Amuleto de Protección
+(10, 28, 1, 85), -- Brújula del Viajero
+(15, 3, 1, 100), -- Daga Envenenada
+(15, 27, 1, 85); -- Collar de la Noche
+INSERT INTO misiones (nombre, descripcion, experienciaRecompensa, oroRecompensa, objetoRecompensaId, nivelRequerido, tipo) VALUES
+-- 🏆 Misiones Principales
+('Derrota al Dragón Negro', 'Enfréntate al Dragón Negro en la montaña oscura.', 5000, 2000, 6, 12, 'principal'),
+('El Legado del Rey Caído', 'Recupera la espada legendaria del rey perdido.', 4500, 1500, 31, 10, 'principal'),
+('Liberación de la Ciudadela', 'Lidera la resistencia para liberar la ciudadela tomada por orcos.', 4000, 1800, 22, 11, 'principal'),
+('La Torre del Hechicero', 'Sube a la cima de la torre encantada y derrota al hechicero.', 3800, 1400, 5, 9, 'principal'),
+('El Último Guardián', 'Enfréntate al guardián ancestral de las ruinas prohibidas.', 5500, 2500, 29, 15, 'principal'),
+-- 🎯 Misiones Secundarias
+('Recolecta Hierbas Mágicas', 'Reúne hierbas para un alquimista en el bosque encantado.', 800, 300, 17, 5, 'secundaria'),
+('Caza de Bestias Salvajes', 'Elimina 10 lobos salvajes que amenazan a los aldeanos.', 1200, 500, NULL, 6, 'secundaria'),
+('Exploración de la Caverna Perdida', 'Investiga la caverna y recupera artefactos antiguos.', 1600, 700, 24, 7, 'secundaria'),
+('El Mensajero Desaparecido', 'Encuentra al mensajero que desapareció en el bosque.', 1100, 400, NULL, 4, 'secundaria'),
+('Fuerzas de la Oscuridad', 'Detén el ritual oscuro en el templo abandonado.', 2000, 900, 27, 8, 'secundaria'),
+-- 🔄 Misiones Diarias
+('Entrega de Suministros', 'Lleva provisiones a los guardias en la frontera.', 600, 250, NULL, 3, 'diaria'),
+('Patrullaje de Seguridad', 'Realiza una patrulla en los alrededores de la ciudad.', 700, 200, NULL, 2, 'diaria'),
+('Recolección de Recursos', 'Recoge madera y piedra para la construcción del fuerte.', 500, 150, NULL, 2, 'diaria'),
+('Ayuda a los Campesinos', 'Defiende la granja de los bandidos.', 1000, 400, 12, 3, 'diaria'),
+('Entrenamiento en el Coliseo', 'Enfréntate a un rival en el coliseo para mejorar tus habilidades.', 900, 350, NULL, 5, 'diaria'),
+-- ⚔️ Misiones de Alto Nivel
+('Asedio al Castillo Oscuro', 'Lidera el ataque contra el castillo de los no-muertos.', 7000, 3000, 4, 18, 'principal'),
+('El Gran Torneo', 'Gana el torneo de combate más prestigioso del reino.', 6000, 2800, 8, 16, 'principal'),
+('El Corazón del Bosque', 'Derrota al espíritu corrupto que domina el bosque ancestral.', 6500, 2700, 14, 17, 'principal'),
+('Los Siete Artefactos', 'Encuentra los siete artefactos legendarios escondidos en el mundo.', 8000, 3500, 26, 20, 'principal'),
+('El Guardián del Tiempo', 'Viaja a una dimensión perdida y derrota al guardián del tiempo.', 10000, 5000, 23, 25, 'principal');
+INSERT INTO progresoMisiones (personajeId, misionId, estado) VALUES
+-- ⚔️ Guerrero (Personaje 1 y 6)
+(1, 1, 'aceptada'),  -- Derrota al Dragón Negro
+(1, 3, 'completada'),  -- Liberación de la Ciudadela
+(1, 5, 'aceptada'),  -- El Último Guardián
+(1, 10, 'completada'), -- Entrenamiento en el Coliseo
+(1, 15, 'aceptada'),  -- Asedio al Castillo Oscuro
+(6, 2, 'completada'),  -- El Legado del Rey Caído
+(6, 4, 'aceptada'),  -- La Torre del Hechicero
+(6, 7, 'completada'),  -- Exploración de la Caverna Perdida
+(6, 12, 'aceptada'), -- Patrullaje de Seguridad
+(6, 20, 'completada'),  -- El Guardián del Tiempo
+-- 🔥 Mago (Personaje 2 y 7)
+(2, 5, 'completada'),  -- El Último Guardián
+(2, 8, 'aceptada'),  -- El Mensajero Desaparecido
+(2, 11, 'completada'),  -- Entrega de Suministros
+(2, 14, 'aceptada'), -- El Corazón del Bosque
+(2, 18, 'completada'),  -- El Gran Torneo
+(7, 9, 'completada'),  -- Fuerzas de la Oscuridad
+(7, 13, 'aceptada'),  -- Recolección de Recursos
+(7, 16, 'completada'), -- El Gran Torneo
+(7, 19, 'aceptada'),  -- Los Siete Artefactos
+(7, 20, 'completada'),  -- El Guardián del Tiempo
+-- 🏹 Arquero (Personaje 3 y 8)
+(3, 6, 'completada'),  -- Caza de Bestias Salvajes
+(3, 8, 'aceptada'),  -- El Mensajero Desaparecido
+(3, 11, 'completada'),  -- Entrega de Suministros
+(3, 14, 'aceptada'), -- El Corazón del Bosque
+(3, 18, 'completada'),  -- El Gran Torneo
+(8, 1, 'completada'),  -- Derrota al Dragón Negro
+(8, 3, 'aceptada'),  -- Liberación de la Ciudadela
+(8, 7, 'completada'),  -- Exploración de la Caverna Perdida
+(8, 17, 'aceptada'), -- El Corazón del Bosque
+(8, 20, 'completada'),  -- El Guardián del Tiempo
+-- 🗡️ Asesino (Personaje 4 y 9)
+(4, 5, 'completada'),  -- El Último Guardián
+(4, 9, 'aceptada'),  -- Fuerzas de la Oscuridad
+(4, 13, 'completada'),  -- Recolección de Recursos
+(4, 16, 'aceptada'), -- El Gran Torneo
+(4, 19, 'completada'),  -- Los Siete Artefactos
+(9, 2, 'completada'),  -- El Legado del Rey Caído
+(9, 4, 'aceptada'),  -- La Torre del Hechicero
+(9, 7, 'completada'),  -- Exploración de la Caverna Perdida
+(9, 12, 'aceptada'), -- Patrullaje de Seguridad
+(9, 20, 'completada'),  -- El Guardián del Tiempo
+-- ✨ Paladín (Personaje 5 y 10)
+(5, 1, 'completada'),  -- Derrota al Dragón Negro
+(5, 3, 'aceptada'),  -- Liberación de la Ciudadela
+(5, 7, 'completada'),  -- Exploración de la Caverna Perdida
+(5, 17, 'aceptada'), -- El Corazón del Bosque
+(5, 20, 'completada'),  -- El Guardián del Tiempo
+(10, 6, 'completada'),  -- Caza de Bestias Salvajes
+(10, 8, 'aceptada'),  -- El Mensajero Desaparecido
+(10, 11, 'completada'),  -- Entrega de Suministros
+(10, 14, 'aceptada'), -- El Corazón del Bosque
+(10, 18, 'completada'),  -- El Gran Torneo
+-- 🔥 Mago (Personaje 11)
+(11, 5, 'completada'),  -- El Último Guardián
+(11, 8, 'aceptada'),  -- El Mensajero Desaparecido
+(11, 11, 'completada'),  -- Entrega de Suministros
+(11, 14, 'aceptada'), -- El Corazón del Bosque
+(11, 18, 'completada'),  -- El Gran Torneo
+-- 🗡️ Asesino (Personaje 13)
+(13, 1, 'aceptada'),  -- Derrota al Dragón Negro
+(13, 3, 'aceptada'),  -- Liberación de la Ciudadela
+(13, 7, 'aceptada'),  -- Exploración de la Caverna Perdida
+(13, 17, 'aceptada'), -- El Corazón del Bosque
+(13, 20, 'aceptada'),  -- El Guardián del Tiempo
+-- ✨ Paladín (Personaje 14 y 15)
+(14, 6, 'completada'),  -- Caza de Bestias Salvajes
+(14, 8, 'aceptada'),  -- El Mensajero Desaparecido
+(14, 11, 'completada'),  -- Entrega de Suministros
+(14, 14, 'aceptada'), -- El Corazón del Bosque
+(14, 18, 'completada'),  -- El Gran Torneo
+(15, 2, 'completada'),  -- El Legado del Rey Caído
+(15, 4, 'aceptada'),  -- La Torre del Hechicero
+(15, 7, 'completada'),  -- Exploración de la Caverna Perdida
+(15, 12, 'aceptada'), -- Patrullaje de Seguridad
+(15, 20, 'completada');  -- El Guardián del Tiempo
+
+
+
+
+

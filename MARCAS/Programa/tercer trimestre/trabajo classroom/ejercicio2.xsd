@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Defino el elemento raiz  -->
+    <xs:element name="universidad">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="estudiante" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento estudiante -->
+    <xs:element name="estudiante">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="nombre" />
+                <xs:element ref="edad" />
+                <xs:element ref="carrera" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <!-- Defino los elementos simples dentro de elemento estudiantes -->
+    <xs:element name="nombre" type="xs:string" />
+    <xs:element name="edad" type="xs:string" />
+    <xs:element name="carrera" type="xs:string" />
+</xs:schema>

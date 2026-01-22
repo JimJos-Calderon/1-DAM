@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <xs:element name="contacto" type="tipoContacto" />
+
+    <xs:complexType name="tipoContacto">
+        <xs:sequence>
+            <xs:element name="nombre" type="xs:string" />
+            <xs:element name="medioContacto" type="medioContacto" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="medioContacto">
+        <xs:sequence>
+            <xs:element name="telefonoFijo" type="telefonoFijo" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="telefonoFijo">
+
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="numero" type="xs:integer" />
+            <xs:element name="extension" type="xs:integer" />
+        </xs:choice>
+
+    </xs:complexType>
+</xs:schema>

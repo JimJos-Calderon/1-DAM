@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:per="http://www.per.org/per"
+    xmlns:dir="http://www.dir.com/dir"
+    targetNamespace="http://www.per.org/per"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified">
+
+    <xs:import namespace="http://www.dir.com/dir" schemaLocation="direccion.xsd" />
+
+    <xs:element name="persona">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nombre" type="xs:string" />
+                <xs:element name="edad" type="xs:string" />
+                <xs:element ref="dir:direccion"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:lib="http://www.libinventao.org/policianuzlockera"
+    xmlns:ed="http://www.blabla.org/bla"
+    targetNamespace="http://www.libinventao.org/policianuzlockera"
+    elementFormDefault="qualified"
+    attributeFormDefault="unqualified">
+
+     <xs:import namespace="http://www.blabla.org/bla" schemaLocation="editorial.xsd" />
+   
+    <xs:element name="libro">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="titulo" type="xs:string" />
+                <xs:element name="autor" type="xs:string" />
+                <xs:element name="anio" type="xs:string" />
+                <xs:element ref="ed:editorial" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+</xs:schema>

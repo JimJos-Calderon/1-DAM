@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Defino el elemento raiz -->
+    <xs:element name="libreria">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="libro" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento libro -->
+    <xs:element name="libro">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="titulo" />
+                <xs:element ref="autor" />
+                <xs:element ref="anio" />
+                <xs:element ref="genero" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino los elementos simples dentro de libro -->
+    <xs:element name="titulo" type="xs:string" />
+    <xs:element name="autor" type="xs:string" />
+    <xs:element name="anio" type="xs:int" />
+    <xs:element name="genero" type="xs:string" />
+
+
+</xs:schema>

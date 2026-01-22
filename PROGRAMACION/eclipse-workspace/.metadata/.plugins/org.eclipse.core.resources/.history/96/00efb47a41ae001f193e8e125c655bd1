@@ -1,0 +1,17 @@
+package a;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
+class SumaTest {
+
+	@Test
+	void sumar2Enteros() {
+		suma s=new suma();
+		int r=s.sumar(2, 5);
+		assertEquals(7, r);
+			 
+	}
+
+}

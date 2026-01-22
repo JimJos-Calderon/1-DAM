@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<noticia xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xsi:noNamespaceSchemaLocation="noticia.xsd">
+    <titulo>Folagor por fin ha ganado un combate</titulo>
+    <parrafo>Tonto de los cojones</parrafo>
+    <grafico>foto tonto de los cojones</grafico>
+    <parrafo>Toma geroma pastillas de goma</parrafo>
+    <grafico>foto de geroma</grafico>
+</noticia>

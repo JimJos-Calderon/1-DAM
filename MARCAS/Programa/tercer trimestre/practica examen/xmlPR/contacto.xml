@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<contacto xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="contacto.xsd" >
+
+    <nombre>María López</nombre>
+    <medioContacto>
+        <telefonoFijo >
+            <numero>123456789</numero>
+            <extension>123</extension>
+        </telefonoFijo>
+    </medioContacto>
+</contacto>

@@ -1,0 +1,275 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+    <!-- defino el elemento raiz-->
+    <xs:element name="raiz">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="clientes" />
+                <xs:element ref="pedidos"></xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+ <!-- defino peddidos-->
+    <xs:element name="pedidos">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="pedido" maxOccurs="unbounded"></xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- defino clientes-->
+    <xs:element name="clientes">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="cliente" maxOccurs="unbounded"></xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- defino el elemento clientes -->
+    <xs:element name="cliente">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="CompanyName" maxOccurs="unbounded" />
+                <xs:element ref="ContactName"></xs:element>
+                <xs:element ref="ContactTitle"></xs:element>
+                <xs:element ref="Phone"></xs:element>
+                <xs:element ref="Fax" minOccurs="0"></xs:element>
+                <xs:element ref="FullAddress"></xs:element>
+            </xs:sequence>
+            <xs:attribute ref="clienteID" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- elementp pedidiso-->
+    <xs:element name="pedido">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="clienteID"></xs:element>
+                <xs:element ref="EmployeeID"></xs:element>
+                <xs:element ref="pedidoDate"></xs:element>
+                <xs:element ref="RequiredDate"></xs:element>
+                <xs:element ref="ShipInfo"></xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+
+    <!-- defino elementos de cleintes-->
+    <!-- productname-->
+    <xs:element name="CompanyName">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ContactName-->
+    <xs:element name="ContactName">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!--ContactTitle -->
+    <xs:element name="ContactTitle">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- Phone-->
+    <xs:element name="Phone">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction><!--pongo
+            string por que tiene ()-->
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- Fax-->
+    <xs:element name="Fax">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction><!--pongo
+            string por que tiene ()-->
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- FullAddress-->
+    <xs:element name="FullAddress">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="Address"></xs:element>
+                <xs:element ref="City"></xs:element>
+                <xs:element ref="Region"></xs:element>
+                <xs:element ref="PostalCode"></xs:element>
+                <xs:element ref="Country"></xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- elementos fulladdresss-->
+    <!-- Address-->
+    <xs:element name="Address">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- City-->
+    <xs:element name="City">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- region-->
+    <xs:element name="Region">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="CA"></xs:enumeration>
+                <xs:enumeration value="OR"></xs:enumeration>
+                <xs:enumeration value="WA"></xs:enumeration>
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- PostalCode-->
+    <xs:element name="PostalCode">
+        <xs:simpleType>
+            <xs:restriction base="xs:int">
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- Country-->
+    <xs:element name="Country">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- atr clientse-->
+    <xs:attribute name="clienteID">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:attribute>
+
+    <!-- fin clientes y fulladdress-->
+
+    <!-- elementos pedido-->
+    <!-- clienteID-->
+    <xs:element name="clienteID">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- EmployeeID-->
+    <xs:element name="EmployeeID">
+        <xs:simpleType>
+            <xs:restriction base="xs:int"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- pedidoDate-->
+    <xs:element name="pedidoDate">
+        <xs:simpleType>
+            <xs:restriction base="xs:dateTime"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- RequiredDate-->
+    <xs:element name="RequiredDate">
+        <xs:simpleType>
+            <xs:restriction base="xs:dateTime"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ShipInfo-->
+    <xs:element name="ShipInfo">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="ShipVia"></xs:element>
+                <xs:element ref="Freight"></xs:element>
+                <xs:element ref="ShipName"></xs:element>
+                <xs:element ref="ShipAddress"></xs:element>
+                <xs:element ref="ShipCity"></xs:element>
+                <xs:element ref="ShipRegion"></xs:element>
+                <xs:element ref="ShipPostalCode"></xs:element>
+                <xs:element ref="ShipCountry"></xs:element>
+            </xs:sequence>
+            <xs:attribute name="ShippedDate" type="xs:dateTime"></xs:attribute>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- eleemtnos shipInfo-->
+    <!-- ShipVia-->
+    <xs:element name="ShipVia">
+        <xs:simpleType>
+            <xs:restriction base="xs:int"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- Freight-->
+    <xs:element name="Freight">
+        <xs:simpleType>
+            <xs:restriction base="xs:decimal"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ShipName-->
+    <xs:element name="ShipName">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ShipName-->
+    <xs:element name="ShipAddress">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ShipCity-->
+    <xs:element name="ShipCity">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ShipRegion-->
+    <xs:element name="ShipRegion">
+        <xs:simpleType>
+            <xs:restriction base="xs:string">
+                <xs:enumeration value="WA"></xs:enumeration>
+                <xs:enumeration value="CA"></xs:enumeration>
+                <xs:enumeration value="OR"></xs:enumeration>
+            </xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ShipPostalCode-->
+    <xs:element name="ShipPostalCode">
+        <xs:simpleType>
+            <xs:restriction base="xs:int"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- ShipCountry-->
+    <xs:element name="ShipCountry">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+
+    <!-- fin peidodso-->
+
+
+</xs:schema>

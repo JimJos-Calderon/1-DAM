@@ -1,0 +1,37 @@
+{
+    "nombre":"Maria",
+    "edad":30,
+    "casado":true,
+    "hobies":["tenis","dormir"],
+    "altura":1.6,
+    "nombre_novia":null,
+    "direccion":{
+        "calle":"Brasil",
+        "numero": 40,
+        "piso":4,
+        "ciudad":"Vigo"
+    },
+    "mascotas":["pipi","misifu"],
+    "nacionalidad":"Española"
+
+}
+
+{
+    "nombre":"Juan",
+    "edad":22,
+    "casado":false,
+    "hobies":["lol","dormir","comer"],
+    "altura":1.9,
+    "nombre_novia":null,
+    "direccion":{
+        "calle":"Hispanidad",
+        "numero": 33,
+        "piso":null,
+        "ciudad":"Vigo"
+    },
+   
+}
+
+
+
+    

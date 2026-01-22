@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Defino el elemento raiz -->
+    <xs:element name="PurchaseOrders">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="PurchaseOrder" maxOccurs="unbounded">
+                </xs:element>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento complex PurchaseOrder -->
+    <xs:element name="PurchaseOrder">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element ref="Address" maxOccurs="unbounded" />
+                <xs:element ref="DeliveryNotes" minOccurs="0" />
+                <xs:element ref="Items" maxOccurs="unbounded" minOccurs="0" />
+            </xs:sequence>
+            <xs:attribute ref="PurchaseOrderNumber" use="required" />
+            <xs:attribute ref="OrderDate" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento Address -->
+    <xs:element name="Address">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="Name" type="xs:string" />
+                <xs:element name="Street" type="xs:string" />
+                <xs:element name="City" type="xs:string" />
+                <xs:element name="State" type="xs:string" />
+                <xs:element name="Zip" type="xs:int" />
+                <xs:element name="Country" type="xs:string" />
+            </xs:sequence>
+            <xs:attribute name="Type" type="xs:string" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento simple DeliveryNotes -->
+    <xs:element name="DeliveryNotes" type="xs:string" />
+
+    <!-- Defino el elemento complex Items -->
+    <xs:element name="Items">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="Item" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento Item -->
+    <xs:element name="Item">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="ProductName" />
+                <xs:element ref="Quantity" />
+                <xs:element ref="USPrice" />
+                <xs:element ref="Comment" minOccurs="0" />
+                <xs:element ref="ShipDate" minOccurs="0" />
+            </xs:sequence>
+            <xs:attribute name="PartNumber" type="xs:string" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino los atributos simples de item -->
+    <xs:element name="ProductName">
+        <xs:simpleType>
+            <xs:restriction base="xs:string" />
+        </xs:simpleType>
+    </xs:element>
+    <xs:element name="Quantity">
+        <xs:simpleType>
+            <xs:restriction base="xs:int" />
+        </xs:simpleType>
+    </xs:element>
+    <xs:element name="USPrice">
+        <xs:simpleType>
+            <xs:restriction base="xs:string" />
+        </xs:simpleType>
+    </xs:element>
+    <xs:element name="Comment">
+        <xs:simpleType>
+            <xs:restriction base="xs:string" />
+        </xs:simpleType>
+    </xs:element>
+    <xs:element name="ShipDate">
+        <xs:simpleType>
+            <xs:restriction base="xs:string" />
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- Defino los atributos de PurchaseOrder -->
+    <xs:attribute name="PurchaseOrderNumber" type="xs:integer" />
+    <xs:attribute name="OrderDate" type="xs:date" />
+
+
+</xs:schema>

@@ -1,0 +1,33 @@
+/* ejemplo 7 flota */
+#div-0,
+#div-2 {
+    width: 400px;
+    background-color: #88d;
+    color: #000;
+}
+
+#div-1 {
+    width: 400px;
+    color: #fff;
+    background-color: #000;
+}
+
+#div-1a {
+    float: left;
+    background-color: #d33;
+    color: #fff;
+    width: 150px;
+}
+
+#div-1b {
+    background-color: #3d3;
+    color: #fff;
+    float: left;
+    width: 150px;
+    
+}
+#div-1c {
+    background-color: #33d;
+    color: #fff;
+}
+

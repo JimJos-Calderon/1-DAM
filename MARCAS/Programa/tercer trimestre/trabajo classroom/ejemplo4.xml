@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE lista_personas SYSTEM "ejemplo4.dtd">
+<lista_personas>
+    <persona>
+        <nombre>Antonio Moreno</nombre>
+        <fecha_nacimiento>25-11-2008</fecha_nacimiento>
+        <sexo>Verón</sexo>
+    </persona>
+    <persona>
+        <nombre>Antonio Moreno</nombre>
+        <fecha_nacimiento>25-11-2008</fecha_nacimiento>
+        <sexo>Varón</sexo>
+    </persona>
+
+</lista_personas>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    <!-- Defino el elemento raiz -->
+    <xs:element name="liga">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="jornada" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="num" type="xs:int"/>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento complex jornada -->
+    <xs:element name="jornada">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="partido" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="num" type="xs:int" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento complex partido -->
+    <xs:element name="partido">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="dia" maxOccurs="unbounded" />
+                <xs:element ref="equipo" maxOccurs="unbounded" />
+            </xs:sequence>
+            <xs:attribute name="num" type="xs:int" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino el elemento simple dia -->
+    <xs:element name="dia">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <!-- Defino el elemento Complex equipo -->
+    <xs:element name="equipo">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded">
+                <xs:element ref="nombre" maxOccurs="unbounded" />
+                <xs:element ref="resultado" maxOccurs="unbounded" />
+                <xs:element ref="goles" maxOccurs="unbounded" minOccurs="0" />
+            </xs:sequence>
+            <xs:attribute name="juega" type="xs:string" use="required" />
+        </xs:complexType>
+    </xs:element>
+
+    <!-- Defino los elementos simples de equipo -->
+    <xs:element name="nombre">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <xs:element name="resultado">
+        <xs:simpleType>
+            <xs:restriction base="xs:int"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+    <xs:element name="goles">
+        <xs:complexType>
+            <xs:sequence maxOccurs="unbounded" minOccurs="0">
+                <xs:element ref="jugador" maxOccurs="unbounded" />
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="jugador">
+        <xs:simpleType>
+            <xs:restriction base="xs:string"></xs:restriction>
+        </xs:simpleType>
+    </xs:element>
+
+</xs:schema>

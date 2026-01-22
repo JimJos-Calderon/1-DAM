@@ -1,0 +1,22 @@
+package a;
+
+import java.util.Scanner;
+
+
+public class suma {
+	public static float sumar(float n1, float n2) {
+		Scanner sc=new Scanner(System.in);
+		System.out.println("Introduce el primer numero: ");
+		n1=sc.nextInt();
+		System.out.println("Introduce el segundo numero:");
+		n2=sc.nextInt();
+		
+		return n1+n2;
+	}
+	public static void main(String[] args) {
+		
+		
+		System.out.println(sumar(0, 0));
+	}
+
+}

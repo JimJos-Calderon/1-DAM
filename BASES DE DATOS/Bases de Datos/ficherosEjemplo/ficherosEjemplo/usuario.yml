@@ -1,0 +1,12 @@
+nombre: Juan
+edad: 26
+casado: false
+hobbies:
+  - saltar
+  - correr
+  - comer
+direccion:
+  calle: Hispanidad
+  numero: 33
+  pais: España
+nombre_pareja: null
